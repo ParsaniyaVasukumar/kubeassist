@@ -1,20 +1,10 @@
----
-title: KubeAssist
-emoji: ☸️
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # KubeAssist
 
 **An agentic RAG assistant that answers Kubernetes questions from the official docs, with cited sources, guardrails, and an evaluation suite that measures every change.**
 
-**Live demo:** TODO_ADD_HUGGING_FACE_SPACE_URL (free Space: it sleeps when idle, so the first visit may take about a minute)
+**Demo:** the short video below shows it running. There is no public link: hosting a Docker app on Hugging Face Spaces now requires a paid plan, so the project runs locally with one Docker command (see [Run it](#run-it)).
 
-![demo](docs/demo.gif) <!-- TODO: record a 2-minute GIF -->
+![demo](docs/demo.gif)
 
 ## What it does
 
@@ -64,7 +54,7 @@ All numbers come from the 87-question evaluation set in `evals/eval_set.json` (5
 | Reranker over top 15 instead of 20 | **0.959** | 0.812 | 5.5 s |
 | Agent (query rewriting) | 0.946 | 0.791 | 7.2 s |
 
-Latencies were measured on a laptop CPU with the larger `bge-reranker-base` reranker. The deployed Space uses the smaller MiniLM reranker, which scored 0.919 hit rate and 0.798 MRR at about 1.1 s per query.
+Latencies were measured on a laptop CPU with the larger `bge-reranker-base` reranker. The Docker image uses the smaller MiniLM reranker, which scored 0.919 hit rate and 0.798 MRR at about 1.1 s per query.
 
 What the table shows:
 
@@ -92,25 +82,25 @@ The agent averages 15.6 s per question against about 8 s for plain RAG in these 
 
 Both systems refuse all 13 unanswerable questions correctly. The clearest measured gains in this project are in retrieval (hybrid search, reranking, the per-page cap); the end-to-end effect of those retrieval changes on answer quality was not measured separately. The agent's remaining value is tool routing (manifest validator, calculator) and off-topic handling, which this evaluation set measures only lightly.
 
-### Cost and latency of the deployed service
+### Cost and latency of the Docker service
 
 | Measure | Value |
 |---|---|
 | LLM calls per question | 2 (route + answer); a third only if the weak-retrieval retry is enabled (off by default) |
-| Tokens per answer | about 1,300 (first 2 requests; TODO re-measure on 10 to 15 questions) |
-| Estimated cost per answer | about $0.0003 at list prices; the free tier costs nothing |
-| End-to-end latency (p50 / p95) | TODO (read from `GET /stats` on the Space) |
+| Tokens per answer | about 2,000 (1,640 prompt + 320 completion, averaged over 12 answers) |
+| Estimated cost per answer | about $0.0004 at list prices; the free tier costs nothing |
+| End-to-end latency (p50 / p95) | 3.2 s / 3.8 s (12 questions, Docker image with the MiniLM reranker; average split: route 0.8 s, search and rerank 1.4 s, generation 1.0 s) |
 
 ## Key decisions and trade-offs
 
 - **Hybrid retrieval with a reranker.** Dense search finds paraphrases, BM25 finds exact field names such as `periodSeconds`, and the cross-encoder fixes the ordering. Candidates are capped (rerank the top 20) because the reranker is slow on CPU.
-- **Small reranker in production.** The MiniLM cross-encoder costs about half a point of hit rate against `bge-reranker-base` and is several times faster on a 2-vCPU free Space.
+- **Small reranker in the Docker image.** The MiniLM cross-encoder is several times faster on a 2-vCPU CPU, but it is less accurate: hit rate 0.919 against 0.959 for `bge-reranker-base` (MRR 0.798 against 0.811) in my retrieval tests.
 - **Portable numpy index for deployment.** About 16k chunks fit in a 28 MB file and brute-force search takes about a millisecond, so the container needs no vector database.
 - **The grading step uses the reranker score, not an LLM.** It costs no tokens. When enabled, a weak score triggers one query rewrite before the agent answers or refuses. It is **off by default** (`RELEVANCE_THRESHOLD` is empty) because reranker scores are specific to each model and a threshold set without calibration caused false refusals, so in the default setup the agent does one query rewrite, retrieves once and answers.
 - **No web search tool, on purpose.** It would answer questions the docs cannot, which breaks the "I don't know" behavior that the evaluation measures.
 - **Regex redaction instead of Presidio.** Presidio needs a roughly 500 MB model and flags Kubernetes words such as "Pod" as organisations. The patterns cover API keys, JWTs, private keys, `Secret` manifest values, emails, Indian phone / Aadhaar / PAN numbers and Luhn-valid card numbers.
-- **SQLite request log instead of Langfuse.** Self-hosting Langfuse does not fit on a free Space, so latency, tokens and estimated cost go to SQLite and are summarised at `/stats`.
-- **Chunking.** Markdown-aware splitting (headings first, then 800 characters with 100 overlap). <!-- TODO: either run the chunk-size experiments (400 / 800 / 1200) and add the table, or state that 800 was chosen without a sweep -->
+- **SQLite request log instead of Langfuse.** Self-hosting Langfuse is too heavy for a small single-container demo, so latency, tokens and estimated cost go to SQLite and are summarised at `/stats`.
+- **Chunking.** Markdown-aware splitting (headings first, then 800 characters with 100 overlap). 800 was chosen without a chunk-size sweep; that experiment is left for future work.
 
 ## Safety
 
@@ -127,7 +117,7 @@ Both systems refuse all 13 unanswerable questions correctly. The clearest measur
 - **Low-confidence refusal is off by default.** It caused false refusals in testing, so `RELEVANCE_THRESHOLD` stays empty until calibrated.
 - **Guardrails are heuristic.** Redaction will miss unusual formats, and a determined attacker can rephrase around the injection patterns.
 - **The manifest validator is an offline structural check**, not `kubectl apply --dry-run=server`.
-- **Free-tier limits.** The Groq daily token quota is the real capacity limit (on the order of 100 answers a day at about 1,300 tokens each); when it runs out visitors see "temporarily unavailable". The Space sleeps when idle, and its log database resets on restart.
+- **Free-tier limits.** The Groq daily token quota is the real capacity limit (about 100 answers a day at roughly 2,000 tokens each); when it runs out visitors see "temporarily unavailable". The log database resets whenever the container is recreated.
 - **LLM judge.** Scores come from a model judge with coarse steps (0, 0.5, 1) and a small question set, so differences of one or two questions are noise.
 
 ## Run it
@@ -177,7 +167,7 @@ src/guardrails/   PII redaction, injection check, output guard
 src/api/          FastAPI app, cache, rate limiter, SQLite log, web UI (static/)
 evals/            eval set, runner, metrics, gate, results/
 tests/            107 pytest and front-end tests
-docs/DEPLOY.md    GitHub and Hugging Face Spaces deployment steps
+docs/DEPLOY.md    optional Hugging Face Spaces steps (needs a paid plan)
 ```
 
 ## CI
