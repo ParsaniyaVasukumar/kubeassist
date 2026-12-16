@@ -2,7 +2,7 @@
 
 **An agentic RAG assistant that answers Kubernetes questions from the official docs, with cited sources, guardrails, and an evaluation suite that measures every change.**
 
-**Demo:** the short video below shows it running. There is no public link: hosting a Docker app on Hugging Face Spaces now requires a paid plan, so the project runs locally with one Docker command (see [Run it](#run-it)).
+**Demo:** the short GIF below shows it running. There is no public link: hosting a Docker app on Hugging Face Spaces now requires a paid plan, so the project runs locally with one Docker command (see [Run it](#run-it)).
 
 ![demo](docs/demo.gif)
 
@@ -59,7 +59,7 @@ Latencies were measured on a laptop CPU with the larger `bge-reranker-base` rera
 What the table shows:
 
 - Agentic query rewriting did not improve retrieval either (0.946 vs 0.959 for the plain reranked pipeline).
-- The reranker is the biggest single gain (+4 points hit rate over hybrid), and limiting each page to 2 chunks adds about 3 more because it stops one long page from filling every slot.
+- The reranker is the biggest single gain (+5 points hit rate over hybrid), and limiting each page to 2 chunks adds about 3 more because it stops one long page from filling every slot.
 - BM25 alone is the weakest system, and hybrid fusion only roughly matches dense search. BM25 adds about one question on top of dense + reranker (0.959 vs 0.946), so its value here is small.
 - Reranking only the top 15 candidates keeps the same quality and is about 15% faster.
 
@@ -111,7 +111,7 @@ Both systems refuse all 13 unanswerable questions correctly. The clearest measur
 
 ## Known limitations and failure cases
 
-- **Retrieval misses.** About 4% of answerable questions still lack a correct page in the top 5. Examples: "What are the Pod Security Standards levels?" (lost its correct page after the agent rewrote the query), "What is the maximum length of a label value?" and "How do I set CPU and memory requests and limits in YAML?".
+- **Retrieval misses.** The best plain pipeline misses a correct page in the top 5 for about 4% of answerable questions, and the agent for about 7% (hit rate 0.932 in its full run). Examples from the agent run: "What are the Pod Security Standards levels?" (lost its correct page after the agent rewrote the query), "What is the maximum length of a label value?" and "How do I set CPU and memory requests and limits in YAML?".
 - **False refusals (the agent's main weakness).** The agent says "I don't know" more often than plain RAG (6.8% of answerable questions against 5.4%), in each case after weak or partial retrieval. The query rewriter can drop details: for the DNS name of a Pod with IP 172.17.0.3 it searched only "Pod DNS name default namespace". For "How do ConfigMaps and Secrets differ, and what size limit applies?" the rewritten query pulled `kustomization.md` instead of the pages with the size limit (top rerank score 0.02), so the agent answered half the question and declined the rest. The retry step that should catch this is off by default.
 - **Faithfulness slips.** On a few lookups the agent added claims that the retrieved text does not fully support. An optional verification step exists (`VERIFY_GROUNDING=true`) but is off because it adds an LLM call.
 - **Low-confidence refusal is off by default.** It caused false refusals in testing, so `RELEVANCE_THRESHOLD` stays empty until calibrated.
@@ -131,6 +131,8 @@ docker run -p 7860:7860 -e GROQ_API_KEY=your_key -e GROQ_MODEL=openai/gpt-oss-20
 ```
 
 Open http://localhost:7860.
+
+The search index (`data/index/`) is stored with Git LFS, so run `git lfs install` before cloning. Without it the clone contains only placeholder files and the app will fail on the first question.
 
 ### Locally (Windows PowerShell)
 
