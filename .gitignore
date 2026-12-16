@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+data/website/
+data/chroma/
+.pytest_cache/
+.ruff_cache/
+data/requests.db
+data/requests.db-*

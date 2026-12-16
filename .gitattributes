@@ -1,0 +1,2 @@
+# Large binary index files go through Git LFS (required by Hugging Face for files over 10 MB)
+data/index/* filter=lfs diff=lfs merge=lfs -text

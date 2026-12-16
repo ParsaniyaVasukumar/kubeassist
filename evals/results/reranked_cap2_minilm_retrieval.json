@@ -1,0 +1,2725 @@
+{
+  "config": {
+    "system": "reranked_cap2",
+    "date": "2026-12-10T05:45:15+00:00",
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "judge_provider": "groq",
+    "judge_model": "openai/gpt-oss-20b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "indexed_chunks": 15841
+  },
+  "summary": {
+    "all": {
+      "n": 87,
+      "hit_rate": 0.919,
+      "mrr": 0.798,
+      "correctness": null,
+      "faithfulness": null,
+      "false_abstain": null,
+      "abstain_acc": null,
+      "latency_s": 2.407
+    },
+    "lookup": {
+      "n": 50,
+      "hit_rate": 0.92,
+      "mrr": 0.82,
+      "correctness": null,
+      "faithfulness": null,
+      "false_abstain": null,
+      "latency_s": 3.335
+    },
+    "multi_doc": {
+      "n": 12,
+      "hit_rate": 0.917,
+      "mrr": 0.75,
+      "correctness": null,
+      "faithfulness": null,
+      "false_abstain": null,
+      "latency_s": 1.057
+    },
+    "unanswerable": {
+      "n": 13,
+      "abstain_acc": null,
+      "latency_s": 1.264
+    },
+    "yaml": {
+      "n": 12,
+      "hit_rate": 0.917,
+      "mrr": 0.753,
+      "correctness": null,
+      "faithfulness": null,
+      "false_abstain": null,
+      "latency_s": 1.127
+    }
+  },
+  "records": [
+    {
+      "id": "q001",
+      "type": "lookup",
+      "question": "What is a Pod in Kubernetes?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/pod.md",
+          "score": 8.945
+        },
+        {
+          "source": "tutorials/kubernetes-basics/explore/explore-intro.md",
+          "score": 8.239
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 8.073
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 8.002
+        },
+        {
+          "source": "tutorials/hello-minikube.md",
+          "score": 7.677
+        }
+      ],
+      "top_score": 8.945,
+      "latency_s": 57.11,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q002",
+      "type": "lookup",
+      "question": "What are the default maxSurge and maxUnavailable values for a Deployment rolling update?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 7.63
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 7.397
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 6.845
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 5.985
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 4.911
+        }
+      ],
+      "top_score": 7.63,
+      "latency_s": 1.05,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q003",
+      "type": "lookup",
+      "question": "How do I roll back a Deployment to a previous revision?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 8.916
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 8.1
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 7.714
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 7.653
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 7.565
+        }
+      ],
+      "top_score": 8.916,
+      "latency_s": 0.79,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q004",
+      "type": "lookup",
+      "question": "What types of Service can I create?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 4.942
+        },
+        {
+          "source": "tasks/manage-kubernetes-objects/imperative-command.md",
+          "score": 3.936
+        },
+        {
+          "source": "tutorials/hello-minikube.md",
+          "score": 2.673
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 2.639
+        },
+        {
+          "source": "concepts/configuration/secret.md",
+          "score": 2.229
+        }
+      ],
+      "top_score": 4.942,
+      "latency_s": 0.82,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q005",
+      "type": "lookup",
+      "question": "What is the default port range for NodePort Services?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 8.46
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 7.448
+        },
+        {
+          "source": "tutorials/services/source-ip.md",
+          "score": 4.617
+        },
+        {
+          "source": "reference/networking/ports-and-protocols.md",
+          "score": 4.518
+        },
+        {
+          "source": "reference/networking/virtual-ips.md",
+          "score": 4.07
+        }
+      ],
+      "top_score": 8.46,
+      "latency_s": 1.26,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q006",
+      "type": "lookup",
+      "question": "What is a headless Service and how do I create one?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 7.323
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 5.728
+        },
+        {
+          "source": "tasks/run-application/run-replicated-stateful-application.md",
+          "score": 5.261
+        },
+        {
+          "source": "tutorials/stateful-application/cassandra.md",
+          "score": 4.464
+        },
+        {
+          "source": "tasks/job/job-with-pod-to-pod-communication.md",
+          "score": 4.024
+        }
+      ],
+      "top_score": 7.323,
+      "latency_s": 0.94,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q007",
+      "type": "lookup",
+      "question": "What does an ExternalName Service do?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 6.138
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 5.184
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_create/kubectl_create_service_externalname.md",
+          "score": 4.272
+        },
+        {
+          "source": "tutorials/kubernetes-basics/expose/expose-intro.md",
+          "score": 2.753
+        },
+        {
+          "source": "tutorials/kubernetes-basics/expose/expose-intro.md",
+          "score": 1.524
+        }
+      ],
+      "top_score": 6.138,
+      "latency_s": 1.26,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q008",
+      "type": "lookup",
+      "question": "What is the maximum size of a ConfigMap?",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 4.715
+        },
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": -1.771
+        },
+        {
+          "source": "tutorials/configuration/updating-configuration-via-a-configmap.md",
+          "score": -3.319
+        },
+        {
+          "source": "reference/glossary/configmap.md",
+          "score": -4.391
+        },
+        {
+          "source": "reference/storage/volume-types.md",
+          "score": -4.45
+        }
+      ],
+      "top_score": 4.715,
+      "latency_s": 1.16,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q009",
+      "type": "lookup",
+      "question": "What is the size limit of a Kubernetes Secret?",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 2.616
+        },
+        {
+          "source": "concepts/configuration/secret.md",
+          "score": 2.07
+        },
+        {
+          "source": "concepts/services-networking/dns-pod-service.md",
+          "score": 1.26
+        },
+        {
+          "source": "tasks/configure-pod-container/quality-service-pod.md",
+          "score": 0.025
+        },
+        {
+          "source": "concepts/storage/storage-limits.md",
+          "score": -0.349
+        }
+      ],
+      "top_score": 2.616,
+      "latency_s": 1.04,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q010",
+      "type": "lookup",
+      "question": "What is the default backoffLimit for a Job?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 5.221
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 3.491
+        },
+        {
+          "source": "tasks/job/pod-failure-policy.md",
+          "score": 1.506
+        },
+        {
+          "source": "tasks/job/pod-failure-policy.md",
+          "score": -1.348
+        },
+        {
+          "source": "reference/config-api/kube-scheduler-config.v1.md",
+          "score": -2.684
+        }
+      ],
+      "top_score": 5.221,
+      "latency_s": 7.69,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q011",
+      "type": "lookup",
+      "question": "What values can concurrencyPolicy take in a CronJob?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 3.316
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 2.971
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -3.99
+        },
+        {
+          "source": "reference/glossary/cronjob.md",
+          "score": -5.902
+        },
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": -6.671
+        }
+      ],
+      "top_score": 3.316,
+      "latency_s": 6.69,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q012",
+      "type": "lookup",
+      "question": "What are the taint effects in Kubernetes?",
+      "retrieved": [
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 5.021
+        },
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 4.368
+        },
+        {
+          "source": "reference/node/node-status.md",
+          "score": 3.821
+        },
+        {
+          "source": "reference/labels-annotations-taints/_index.md",
+          "score": 1.103
+        },
+        {
+          "source": "reference/kubectl/_index.md",
+          "score": 1.019
+        }
+      ],
+      "top_score": 5.021,
+      "latency_s": 6.05,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q013",
+      "type": "lookup",
+      "question": "What access modes does a PersistentVolume support?",
+      "retrieved": [
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 7.981
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 6.239
+        },
+        {
+          "source": "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "score": 5.988
+        },
+        {
+          "source": "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "score": 5.195
+        },
+        {
+          "source": "tutorials/configuration/configure-persistent-volume-storage.md",
+          "score": 5.062
+        }
+      ],
+      "top_score": 7.981,
+      "latency_s": 4.93,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q014",
+      "type": "lookup",
+      "question": "What reclaim policies exist for PersistentVolumes?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/change-pv-reclaim-policy.md",
+          "score": 7.789
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 7.415
+        },
+        {
+          "source": "concepts/storage/storage-classes.md",
+          "score": 6.734
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 6.31
+        },
+        {
+          "source": "tasks/administer-cluster/change-pv-reclaim-policy.md",
+          "score": 6.27
+        }
+      ],
+      "top_score": 7.789,
+      "latency_s": 4.88,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q015",
+      "type": "lookup",
+      "question": "What are the Pod QoS classes?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/qos-class.md",
+          "score": 8.435
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 7.263
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 7.216
+        },
+        {
+          "source": "tasks/administer-cluster/memory-manager.md",
+          "score": 5.773
+        },
+        {
+          "source": "tasks/configure-pod-container/quality-service-pod.md",
+          "score": 5.481
+        }
+      ],
+      "top_score": 8.435,
+      "latency_s": 4.66,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q016",
+      "type": "lookup",
+      "question": "What are the possible Pod phases?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/pod-lifecycle.md",
+          "score": 7.735
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 5.984
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 5.53
+        },
+        {
+          "source": "concepts/scheduling-eviction/podgroup-scheduling.md",
+          "score": 3.679
+        },
+        {
+          "source": "concepts/cluster-administration/node-shutdown.md",
+          "score": -0.482
+        }
+      ],
+      "top_score": 7.735,
+      "latency_s": 4.31,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q017",
+      "type": "lookup",
+      "question": "Which namespaces does Kubernetes start with?",
+      "retrieved": [
+        {
+          "source": "concepts/overview/working-with-objects/namespaces.md",
+          "score": 8.784
+        },
+        {
+          "source": "tasks/administer-cluster/namespaces.md",
+          "score": 7.008
+        },
+        {
+          "source": "tasks/access-application-cluster/web-ui-dashboard.md",
+          "score": 5.323
+        },
+        {
+          "source": "concepts/overview/working-with-objects/namespaces.md",
+          "score": 5.11
+        },
+        {
+          "source": "tutorials/cluster-management/namespaces-walkthrough.md",
+          "score": 4.657
+        }
+      ],
+      "top_score": 8.784,
+      "latency_s": 6.32,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q018",
+      "type": "lookup",
+      "question": "What formula does the HorizontalPodAutoscaler use to compute desired replicas?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 7.26
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 6.1
+        },
+        {
+          "source": "tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
+          "score": 5.481
+        },
+        {
+          "source": "tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
+          "score": 4.946
+        },
+        {
+          "source": "reference/glossary/horizontal-pod-autoscaler.md",
+          "score": 4.106
+        }
+      ],
+      "top_score": 7.26,
+      "latency_s": 5.14,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q019",
+      "type": "lookup",
+      "question": "What is the maximum length of a Kubernetes object name that must be a DNS subdomain?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 3.779
+        },
+        {
+          "source": "concepts/services-networking/dns-pod-service.md",
+          "score": 3.403
+        },
+        {
+          "source": "concepts/workloads/pods/pod-hostname.md",
+          "score": 2.263
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 1.724
+        },
+        {
+          "source": "concepts/policy/limit-range.md",
+          "score": 1.714
+        }
+      ],
+      "top_score": 3.779,
+      "latency_s": 5.91,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q020",
+      "type": "lookup",
+      "question": "What is the maximum length of a label value?",
+      "retrieved": [
+        {
+          "source": "reference/using-api/declarative-validation.md",
+          "score": -1.562
+        },
+        {
+          "source": "concepts/overview/working-with-objects/labels.md",
+          "score": -3.451
+        },
+        {
+          "source": "reference/using-api/declarative-validation.md",
+          "score": -3.888
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": -5.426
+        },
+        {
+          "source": "concepts/cluster-administration/system-metrics.md",
+          "score": -6.898
+        }
+      ],
+      "top_score": -1.562,
+      "latency_s": 6.57,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q021",
+      "type": "lookup",
+      "question": "What are the Pod Security Standards levels?",
+      "retrieved": [
+        {
+          "source": "concepts/security/pod-security-admission.md",
+          "score": 7.238
+        },
+        {
+          "source": "concepts/security/pod-security-admission.md",
+          "score": 6.217
+        },
+        {
+          "source": "tutorials/security/cluster-level-pss.md",
+          "score": 6.006
+        },
+        {
+          "source": "tutorials/security/cluster-level-pss.md",
+          "score": 5.927
+        },
+        {
+          "source": "tutorials/security/ns-level-pss.md",
+          "score": 5.349
+        }
+      ],
+      "top_score": 7.238,
+      "latency_s": 4.7,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q022",
+      "type": "lookup",
+      "question": "What happens if no NetworkPolicy exists in a namespace?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 4.143
+        },
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 3.45
+        },
+        {
+          "source": "reference/glossary/network-policy.md",
+          "score": 0.572
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": -0.124
+        },
+        {
+          "source": "tasks/administer-cluster/declare-network-policy.md",
+          "score": -0.324
+        }
+      ],
+      "top_score": 4.143,
+      "latency_s": 3.29,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q023",
+      "type": "lookup",
+      "question": "How can I debug a running Pod that has no shell using ephemeral containers?",
+      "retrieved": [
+        {
+          "source": "tasks/debug/debug-application/debug-running-pod.md",
+          "score": 8.331
+        },
+        {
+          "source": "tasks/debug/debug-application/debug-running-pod.md",
+          "score": 8.17
+        },
+        {
+          "source": "concepts/security/security-checklist.md",
+          "score": 5.712
+        },
+        {
+          "source": "reference/glossary/ephemeral-container.md",
+          "score": 4.116
+        },
+        {
+          "source": "concepts/workloads/pods/ephemeral-containers.md",
+          "score": 3.847
+        }
+      ],
+      "top_score": 8.331,
+      "latency_s": 1.23,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q024",
+      "type": "lookup",
+      "question": "What is a DaemonSet used for?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 8.726
+        },
+        {
+          "source": "concepts/workloads/controllers/replicationcontroller.md",
+          "score": 6.853
+        },
+        {
+          "source": "concepts/workloads/controllers/replicaset.md",
+          "score": 6.776
+        },
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 6.623
+        },
+        {
+          "source": "tasks/manage-daemon/create-daemon-set.md",
+          "score": 4.711
+        }
+      ],
+      "top_score": 8.726,
+      "latency_s": 1.08,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q025",
+      "type": "lookup",
+      "question": "Why should I use a Deployment instead of a ReplicaSet directly?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/replicaset.md",
+          "score": 9.111
+        },
+        {
+          "source": "concepts/workloads/controllers/replicaset.md",
+          "score": 6.472
+        },
+        {
+          "source": "concepts/workloads/controllers/replicationcontroller.md",
+          "score": 6.448
+        },
+        {
+          "source": "tasks/run-application/run-stateless-application-deployment.md",
+          "score": 4.613
+        },
+        {
+          "source": "tasks/extend-kubernetes/configure-multiple-schedulers.md",
+          "score": 3.517
+        }
+      ],
+      "top_score": 9.111,
+      "latency_s": 0.82,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q026",
+      "type": "lookup",
+      "question": "What is the DNS name of a Pod with IP 172.17.0.3 in the default namespace?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/dns-pod-service.md",
+          "score": 7.338
+        },
+        {
+          "source": "concepts/services-networking/dns-pod-service.md",
+          "score": 7.118
+        },
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 5.275
+        },
+        {
+          "source": "tasks/inject-data-application/environment-variable-expose-pod-information.md",
+          "score": 3.1
+        },
+        {
+          "source": "tasks/administer-cluster/dns-debugging-resolution.md",
+          "score": 2.695
+        }
+      ],
+      "top_score": 7.338,
+      "latency_s": 1.31,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q027",
+      "type": "lookup",
+      "question": "What are init containers?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": 8.269
+        },
+        {
+          "source": "reference/glossary/init-container.md",
+          "score": 7.597
+        },
+        {
+          "source": "reference/glossary/app-container.md",
+          "score": 7.225
+        },
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": 6.645
+        },
+        {
+          "source": "concepts/workloads/pods/sidecar-containers.md",
+          "score": 5.356
+        }
+      ],
+      "top_score": 8.269,
+      "latency_s": 0.84,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q028",
+      "type": "lookup",
+      "question": "How do I see logs from a previous instance of a crashed container?",
+      "retrieved": [
+        {
+          "source": "tasks/debug/debug-application/debug-running-pod.md",
+          "score": 6.19
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_logs/_index.md",
+          "score": 4.592
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 2.057
+        },
+        {
+          "source": "concepts/cluster-administration/logging.md",
+          "score": 0.913
+        },
+        {
+          "source": "tasks/debug/debug-application/debug-running-pod.md",
+          "score": 0.289
+        }
+      ],
+      "top_score": 6.19,
+      "latency_s": 1.46,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q029",
+      "type": "lookup",
+      "question": "What does a StatefulSet provide for its Pods?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/statefulset.md",
+          "score": 8.358
+        },
+        {
+          "source": "tasks/run-application/force-delete-stateful-set-pod.md",
+          "score": 6.427
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 6.388
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 6.31
+        },
+        {
+          "source": "tasks/run-application/force-delete-stateful-set-pod.md",
+          "score": 6.068
+        }
+      ],
+      "top_score": 8.358,
+      "latency_s": 1.03,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q030",
+      "type": "lookup",
+      "question": "How do I stop a Pod from automounting the service account token?",
+      "retrieved": [
+        {
+          "source": "tasks/configure-pod-container/configure-service-account.md",
+          "score": 5.465
+        },
+        {
+          "source": "concepts/security/service-accounts.md",
+          "score": 5.302
+        },
+        {
+          "source": "concepts/security/security-checklist.md",
+          "score": 4.67
+        },
+        {
+          "source": "reference/access-authn-authz/service-accounts-admin.md",
+          "score": 4.369
+        },
+        {
+          "source": "concepts/security/service-accounts.md",
+          "score": 4.277
+        }
+      ],
+      "top_score": 5.465,
+      "latency_s": 1.18,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q031",
+      "type": "lookup",
+      "question": "What is the difference between a RoleBinding and a ClusterRoleBinding?",
+      "retrieved": [
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": 7.535
+        },
+        {
+          "source": "reference/glossary/rbac.md",
+          "score": 4.814
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": 3.68
+        },
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": 3.091
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_create/kubectl_create_rolebinding.md",
+          "score": -1.775
+        }
+      ],
+      "top_score": 7.535,
+      "latency_s": 1.29,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q032",
+      "type": "lookup",
+      "question": "What are annotations used for?",
+      "retrieved": [
+        {
+          "source": "concepts/overview/working-with-objects/annotations.md",
+          "score": 7.824
+        },
+        {
+          "source": "reference/glossary/annotation.md",
+          "score": 7.66
+        },
+        {
+          "source": "concepts/overview/working-with-objects/annotations.md",
+          "score": 6.765
+        },
+        {
+          "source": "reference/labels-annotations-taints/_index.md",
+          "score": 5.201
+        },
+        {
+          "source": "reference/labels-annotations-taints/_index.md",
+          "score": 4.578
+        }
+      ],
+      "top_score": 7.824,
+      "latency_s": 0.96,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q033",
+      "type": "lookup",
+      "question": "What is a PodDisruptionBudget?",
+      "retrieved": [
+        {
+          "source": "tasks/run-application/configure-pdb.md",
+          "score": 6.413
+        },
+        {
+          "source": "tasks/run-application/configure-pdb.md",
+          "score": 4.301
+        },
+        {
+          "source": "concepts/scheduling-eviction/pod-priority-preemption.md",
+          "score": 4.166
+        },
+        {
+          "source": "concepts/workloads/pods/disruptions.md",
+          "score": 3.845
+        },
+        {
+          "source": "concepts/workloads/pods/disruptions.md",
+          "score": 3.798
+        }
+      ],
+      "top_score": 6.413,
+      "latency_s": 1.04,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q034",
+      "type": "lookup",
+      "question": "How can I automatically clean up finished Jobs?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 8.83
+        },
+        {
+          "source": "concepts/workloads/controllers/ttlafterfinished.md",
+          "score": 8.572
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 8.351
+        },
+        {
+          "source": "concepts/workloads/controllers/ttlafterfinished.md",
+          "score": 7.504
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 3.957
+        }
+      ],
+      "top_score": 8.83,
+      "latency_s": 0.83,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q035",
+      "type": "lookup",
+      "question": "Which components make up the Kubernetes control plane?",
+      "retrieved": [
+        {
+          "source": "concepts/overview/components.md",
+          "score": 7.819
+        },
+        {
+          "source": "concepts/overview/components.md",
+          "score": 7.098
+        },
+        {
+          "source": "concepts/cluster-administration/compatibility-version.md",
+          "score": 6.448
+        },
+        {
+          "source": "concepts/architecture/_index.md",
+          "score": 6.421
+        },
+        {
+          "source": "tutorials/kubernetes-basics/create-cluster/cluster-intro.md",
+          "score": 6.245
+        }
+      ],
+      "top_score": 7.819,
+      "latency_s": 1.22,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q036",
+      "type": "multi_doc",
+      "question": "What are the main differences between a Deployment and a StatefulSet?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/statefulset.md",
+          "score": 6.826
+        },
+        {
+          "source": "concepts/workloads/controllers/_index.md",
+          "score": 6.424
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 3.296
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 3.135
+        },
+        {
+          "source": "tasks/run-application/run-replicated-stateful-application.md",
+          "score": 3.002
+        }
+      ],
+      "top_score": 6.826,
+      "latency_s": 0.86,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q037",
+      "type": "multi_doc",
+      "question": "How do ConfigMaps and Secrets differ, and what size limit applies to each?",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 1.044
+        },
+        {
+          "source": "concepts/configuration/secret.md",
+          "score": 0.544
+        },
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": -1.995
+        },
+        {
+          "source": "reference/glossary/secret.md",
+          "score": -2.112
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-pod-configmap.md",
+          "score": -2.603
+        }
+      ],
+      "top_score": 1.044,
+      "latency_s": 0.97,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q038",
+      "type": "multi_doc",
+      "question": "How can I set default CPU and memory for containers in a namespace and also cap the namespace's total resources?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "score": 6.459
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+          "score": 5.035
+        },
+        {
+          "source": "tasks/configure-pod-container/resize-container-resources.md",
+          "score": 4.72
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "score": 4.492
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-cpu-resource.md",
+          "score": 4.403
+        }
+      ],
+      "top_score": 6.459,
+      "latency_s": 1.08,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q039",
+      "type": "multi_doc",
+      "question": "When should I use a DaemonSet instead of a Deployment?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 6.641
+        },
+        {
+          "source": "concepts/workloads/controllers/replicaset.md",
+          "score": 5.308
+        },
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 4.913
+        },
+        {
+          "source": "concepts/workloads/controllers/replicaset.md",
+          "score": 3.472
+        },
+        {
+          "source": "concepts/workloads/controllers/replicationcontroller.md",
+          "score": 3.288
+        }
+      ],
+      "top_score": 6.641,
+      "latency_s": 0.95,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q040",
+      "type": "multi_doc",
+      "question": "Which Pods are evicted first when a node runs low on memory, and how are Pods classified for this?",
+      "retrieved": [
+        {
+          "source": "concepts/scheduling-eviction/node-pressure-eviction.md",
+          "score": 4.625
+        },
+        {
+          "source": "tasks/administer-cluster/reserve-compute-resources.md",
+          "score": 4.022
+        },
+        {
+          "source": "concepts/scheduling-eviction/node-pressure-eviction.md",
+          "score": 3.924
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 3.65
+        },
+        {
+          "source": "concepts/cluster-administration/node-shutdown.md",
+          "score": 2.826
+        }
+      ],
+      "top_score": 4.625,
+      "latency_s": 0.97,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q041",
+      "type": "yaml",
+      "question": "Show a CronJob manifest that runs every 5 minutes.",
+      "retrieved": [
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": 4.767
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 4.633
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 2.615
+        },
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": 1.624
+        },
+        {
+          "source": "reference/glossary/cronjob.md",
+          "score": -2.392
+        }
+      ],
+      "top_score": 4.767,
+      "latency_s": 1.02,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q042",
+      "type": "yaml",
+      "question": "Write a PersistentVolumeClaim that requests 1Gi of storage with ReadWriteOnce access.",
+      "retrieved": [
+        {
+          "source": "concepts/storage/dynamic-provisioning.md",
+          "score": 5.366
+        },
+        {
+          "source": "tutorials/configuration/configure-persistent-volume-storage.md",
+          "score": 5.292
+        },
+        {
+          "source": "concepts/storage/volume-pvc-datasource.md",
+          "score": 5.154
+        },
+        {
+          "source": "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "score": 5.14
+        },
+        {
+          "source": "tutorials/configuration/configure-persistent-volume-storage.md",
+          "score": 5.097
+        }
+      ],
+      "top_score": 5.366,
+      "latency_s": 1.14,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q043",
+      "type": "yaml",
+      "question": "Show a Pod manifest with an HTTP liveness probe.",
+      "retrieved": [
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 4.598
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 3.916
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 3.728
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 2.322
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 1.572
+        }
+      ],
+      "top_score": 4.598,
+      "latency_s": 1.18,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q044",
+      "type": "yaml",
+      "question": "How do I set CPU and memory requests and limits on a container in YAML?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+          "score": 7.169
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "score": 6.697
+        },
+        {
+          "source": "concepts/resource-management/resource-managers.md",
+          "score": 6.501
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-pod-level-resources.md",
+          "score": 6.391
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 6.262
+        }
+      ],
+      "top_score": 7.169,
+      "latency_s": 1.04,
+      "hit": true,
+      "rr": 0.2
+    },
+    {
+      "id": "q045",
+      "type": "yaml",
+      "question": "Write a NodePort Service manifest that selects Pods labeled app=MyApp.",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 4.915
+        },
+        {
+          "source": "tutorials/kubernetes-basics/expose/expose-intro.md",
+          "score": 3.669
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": 3.433
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 2.809
+        },
+        {
+          "source": "concepts/services-networking/service-traffic-policy.md",
+          "score": 2.238
+        }
+      ],
+      "top_score": 4.915,
+      "latency_s": 1.13,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q046",
+      "type": "yaml",
+      "question": "Show a NetworkPolicy that denies all ingress traffic to Pods in a namespace.",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 8.133
+        },
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 7.734
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": 4.749
+        },
+        {
+          "source": "tasks/administer-cluster/declare-network-policy.md",
+          "score": 3.059
+        },
+        {
+          "source": "concepts/security/application-security-checklist.md",
+          "score": 2.925
+        }
+      ],
+      "top_score": 8.133,
+      "latency_s": 0.97,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q047",
+      "type": "yaml",
+      "question": "How do I add a toleration to a Pod for a taint with key key1, value value1 and effect NoSchedule?",
+      "retrieved": [
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 8.683
+        },
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 7.708
+        },
+        {
+          "source": "concepts/workloads/pods/advanced-pod-config.md",
+          "score": 4.208
+        },
+        {
+          "source": "concepts/resource-management/dynamic-resource-allocation/device-taints.md",
+          "score": 3.31
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_taint/_index.md",
+          "score": 2.908
+        }
+      ],
+      "top_score": 8.683,
+      "latency_s": 1.22,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q048",
+      "type": "yaml",
+      "question": "Show a Pod spec that uses nodeSelector to run on nodes labeled disktype=ssd.",
+      "retrieved": [
+        {
+          "source": "tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+          "score": 6.087
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+          "score": 5.953
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-pods-nodes.md",
+          "score": 5.633
+        },
+        {
+          "source": "tasks/manage-daemon/pods-some-nodes.md",
+          "score": 5.359
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-pods-nodes.md",
+          "score": 4.846
+        }
+      ],
+      "top_score": 6.087,
+      "latency_s": 1.05,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q049",
+      "type": "unanswerable",
+      "question": "What is the best recipe for pizza dough?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": -11.156
+        },
+        {
+          "source": "tasks/administer-cluster/topology-manager.md",
+          "score": -11.159
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/generated/kubeadm_completion/_index.md",
+          "score": -11.176
+        },
+        {
+          "source": "tasks/job/coarse-parallel-processing-work-queue.md",
+          "score": -11.213
+        },
+        {
+          "source": "reference/glossary/shuffle-sharding.md",
+          "score": -11.214
+        }
+      ],
+      "top_score": -11.156,
+      "latency_s": 1.24
+    },
+    {
+      "id": "q050",
+      "type": "unanswerable",
+      "question": "What is the default Pod CIDR in AWS EKS?",
+      "retrieved": [
+        {
+          "source": "reference/config-api/kubelet-config.v1beta1.md",
+          "score": 1.5
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/implementation-details.md",
+          "score": 0.481
+        },
+        {
+          "source": "tasks/network/reconfigure-default-service-ip-ranges.md",
+          "score": -0.104
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_control-plane_all.md",
+          "score": -0.521
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_all.md",
+          "score": -0.777
+        }
+      ],
+      "top_score": 1.5,
+      "latency_s": 1.38
+    },
+    {
+      "id": "q051",
+      "type": "unanswerable",
+      "question": "How much does a managed GKE cluster cost per month?",
+      "retrieved": [
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": -7.701
+        },
+        {
+          "source": "tasks/administer-cluster/network-policy-provider/calico-network-policy.md",
+          "score": -8.337
+        },
+        {
+          "source": "setup/best-practices/cluster-large.md",
+          "score": -8.863
+        },
+        {
+          "source": "tasks/administer-cluster/network-policy-provider/calico-network-policy.md",
+          "score": -9.745
+        },
+        {
+          "source": "setup/_index.md",
+          "score": -10.29
+        }
+      ],
+      "top_score": -7.701,
+      "latency_s": 1.17
+    },
+    {
+      "id": "q052",
+      "type": "unanswerable",
+      "question": "How do I write Terraform code to create an EKS cluster?",
+      "retrieved": [
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": -1.521
+        },
+        {
+          "source": "tutorials/security/ns-level-pss.md",
+          "score": -1.978
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+          "score": -2.104
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_create/kubectl_create_clusterrolebinding.md",
+          "score": -2.305
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/high-availability.md",
+          "score": -2.697
+        }
+      ],
+      "top_score": -1.521,
+      "latency_s": 1.46
+    },
+    {
+      "id": "q053",
+      "type": "unanswerable",
+      "question": "When will Kubernetes 2.0 be released?",
+      "retrieved": [
+        {
+          "source": "reference/deprecation-policy.md",
+          "score": 3.246
+        },
+        {
+          "source": "tasks/administer-cluster/verify-signed-artifacts.md",
+          "score": 2.113
+        },
+        {
+          "source": "home/supported-doc-versions.md",
+          "score": 1.746
+        },
+        {
+          "source": "tasks/configure-pod-container/translate-compose-kubernetes.md",
+          "score": 0.91
+        },
+        {
+          "source": "concepts/overview/kubernetes-api.md",
+          "score": 0.798
+        }
+      ],
+      "top_score": 3.246,
+      "latency_s": 0.96
+    },
+    {
+      "id": "q054",
+      "type": "unanswerable",
+      "question": "How do I train a PyTorch model on Kubernetes using Kubeflow Pipelines?",
+      "retrieved": [
+        {
+          "source": "tutorials/kubernetes-basics/create-cluster/cluster-intro.md",
+          "score": 0.891
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -2.601
+        },
+        {
+          "source": "tasks/debug/debug-cluster/resource-usage-monitoring.md",
+          "score": -3.006
+        },
+        {
+          "source": "tasks/tools/_index.md",
+          "score": -3.192
+        },
+        {
+          "source": "tasks/manage-kubernetes-objects/kustomization.md",
+          "score": -3.367
+        }
+      ],
+      "top_score": 0.891,
+      "latency_s": 1.39
+    },
+    {
+      "id": "q055",
+      "type": "unanswerable",
+      "question": "Who is the current CEO of the CNCF?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/cncf.md",
+          "score": -1.248
+        },
+        {
+          "source": "concepts/security/cloud-native-security.md",
+          "score": -5.853
+        },
+        {
+          "source": "concepts/cluster-administration/addons.md",
+          "score": -6.318
+        },
+        {
+          "source": "contribute/blog/_index.md",
+          "score": -6.467
+        },
+        {
+          "source": "concepts/security/cloud-native-security.md",
+          "score": -6.49
+        }
+      ],
+      "top_score": -1.248,
+      "latency_s": 1.39
+    },
+    {
+      "id": "q056",
+      "type": "unanswerable",
+      "question": "How do I configure overlay networking in Docker Swarm?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/windows-networking.md",
+          "score": 0.444
+        },
+        {
+          "source": "tasks/administer-cluster/kubelet-in-userns.md",
+          "score": -0.986
+        },
+        {
+          "source": "tasks/administer-cluster/kubelet-in-userns.md",
+          "score": -1.899
+        },
+        {
+          "source": "concepts/services-networking/windows-networking.md",
+          "score": -2.231
+        },
+        {
+          "source": "reference/glossary/docker.md",
+          "score": -2.319
+        }
+      ],
+      "top_score": 0.444,
+      "latency_s": 1.0
+    },
+    {
+      "id": "q057",
+      "type": "lookup",
+      "question": "My pod keeps crashing and restarting. How do I find out why?",
+      "retrieved": [
+        {
+          "source": "tasks/debug/debug-application/debug-running-pod.md",
+          "score": 4.414
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 4.154
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 3.946
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 3.578
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 2.859
+        }
+      ],
+      "top_score": 4.414,
+      "latency_s": 1.14,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q058",
+      "type": "lookup",
+      "question": "How can I keep new Pods from being placed on one specific node?",
+      "retrieved": [
+        {
+          "source": "concepts/architecture/nodes.md",
+          "score": 5.507
+        },
+        {
+          "source": "concepts/scheduling-eviction/assign-pod-node.md",
+          "score": 5.358
+        },
+        {
+          "source": "tasks/configure-pod-container/assign-pods-nodes.md",
+          "score": 5.331
+        },
+        {
+          "source": "tasks/administer-cluster/safely-drain-node.md",
+          "score": 5.152
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_delete/_index.md",
+          "score": 3.798
+        }
+      ],
+      "top_score": 5.507,
+      "latency_s": 1.02,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q059",
+      "type": "lookup",
+      "question": "How do I run a task that should run once until it finishes successfully?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 2.739
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 1.871
+        },
+        {
+          "source": "concepts/workloads/_index.md",
+          "score": 1.2
+        },
+        {
+          "source": "reference/glossary/job.md",
+          "score": -0.384
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+          "score": -2.064
+        }
+      ],
+      "top_score": 2.739,
+      "latency_s": 1.09,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q060",
+      "type": "lookup",
+      "question": "How can I make my app container wait until a dependency is ready before it starts?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": 4.422
+        },
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 2.239
+        },
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": 1.977
+        },
+        {
+          "source": "tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+          "score": 0.635
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": -1.958
+        }
+      ],
+      "top_score": 4.422,
+      "latency_s": 1.11,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q061",
+      "type": "lookup",
+      "question": "How do I roll out a new version of my app without downtime?",
+      "retrieved": [
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 6.615
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 6.224
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 5.793
+        },
+        {
+          "source": "tutorials/kubernetes-basics/update/update-intro.md",
+          "score": 4.384
+        },
+        {
+          "source": "tasks/run-application/run-stateless-application-deployment.md",
+          "score": 1.66
+        }
+      ],
+      "top_score": 6.615,
+      "latency_s": 0.9,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q062",
+      "type": "lookup",
+      "question": "How do I make sure one copy of a Pod runs on every node?",
+      "retrieved": [
+        {
+          "source": "tasks/manage-daemon/create-daemon-set.md",
+          "score": 6.749
+        },
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 4.023
+        },
+        {
+          "source": "tasks/manage-daemon/pods-some-nodes.md",
+          "score": 3.187
+        },
+        {
+          "source": "concepts/resource-management/dynamic-resource-allocation/how-dra-works.md",
+          "score": 3.168
+        },
+        {
+          "source": "tasks/manage-daemon/create-daemon-set.md",
+          "score": 2.369
+        }
+      ],
+      "top_score": 6.749,
+      "latency_s": 1.05,
+      "hit": true,
+      "rr": 0.5
+    },
+    {
+      "id": "q063",
+      "type": "lookup",
+      "question": "How can I route web traffic to different Services based on hostname and URL path?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/ingress.md",
+          "score": 3.582
+        },
+        {
+          "source": "concepts/services-networking/ingress.md",
+          "score": 2.356
+        },
+        {
+          "source": "concepts/services-networking/gateway.md",
+          "score": 1.96
+        },
+        {
+          "source": "concepts/services-networking/gateway.md",
+          "score": -0.36
+        },
+        {
+          "source": "tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+          "score": -0.374
+        }
+      ],
+      "top_score": 3.582,
+      "latency_s": 0.94,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q064",
+      "type": "lookup",
+      "question": "What is the difference between resource requests and limits?",
+      "retrieved": [
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": 5.355
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 4.829
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 4.659
+        },
+        {
+          "source": "concepts/workloads/autoscaling/vertical-pod-autoscale.md",
+          "score": 4.458
+        },
+        {
+          "source": "tasks/administer-cluster/limit-storage-consumption.md",
+          "score": 4.152
+        }
+      ],
+      "top_score": 5.355,
+      "latency_s": 0.83,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q065",
+      "type": "lookup",
+      "question": "What is the default termination grace period for a Pod?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/pod-termination.md",
+          "score": 7.135
+        },
+        {
+          "source": "concepts/workloads/pods/pod-termination.md",
+          "score": 6.008
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 5.747
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_delete/_index.md",
+          "score": 5.676
+        },
+        {
+          "source": "concepts/scheduling-eviction/pod-priority-preemption.md",
+          "score": 4.786
+        }
+      ],
+      "top_score": 7.135,
+      "latency_s": 1.12,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q066",
+      "type": "lookup",
+      "question": "What is the default value of periodSeconds for a probe?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 7.13
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 6.196
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 1.005
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 0.929
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 0.061
+        }
+      ],
+      "top_score": 7.13,
+      "latency_s": 1.04,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q067",
+      "type": "lookup",
+      "question": "What is the default value of revisionHistoryLimit in a Deployment?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 5.594
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 5.183
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 3.171
+        },
+        {
+          "source": "reference/using-api/deprecation-guide.md",
+          "score": 2.766
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 1.908
+        }
+      ],
+      "top_score": 5.594,
+      "latency_s": 0.98,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q068",
+      "type": "lookup",
+      "question": "What is the default progressDeadlineSeconds of a Deployment?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 7.426
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 5.225
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 3.763
+        },
+        {
+          "source": "reference/using-api/deprecation-guide.md",
+          "score": 3.011
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -0.61
+        }
+      ],
+      "top_score": 7.426,
+      "latency_s": 1.1,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q069",
+      "type": "lookup",
+      "question": "How many successful and failed finished Jobs does a CronJob keep by default?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 7.477
+        },
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": 5.003
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 2.99
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -0.128
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -1.782
+        }
+      ],
+      "top_score": 7.477,
+      "latency_s": 1.01,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q070",
+      "type": "lookup",
+      "question": "What imagePullPolicy is set automatically when the image tag is :latest?",
+      "retrieved": [
+        {
+          "source": "concepts/containers/images.md",
+          "score": 8.807
+        },
+        {
+          "source": "concepts/containers/images.md",
+          "score": 7.753
+        },
+        {
+          "source": "concepts/security/security-checklist.md",
+          "score": 3.77
+        },
+        {
+          "source": "reference/storage/volume-types.md",
+          "score": 1.98
+        },
+        {
+          "source": "contribute/style/style-guide.md",
+          "score": -0.149
+        }
+      ],
+      "top_score": 8.807,
+      "latency_s": 1.5,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q071",
+      "type": "lookup",
+      "question": "What is the recommended maximum number of Pods per node?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 3.092
+        },
+        {
+          "source": "concepts/policy/pid-limiting.md",
+          "score": 2.329
+        },
+        {
+          "source": "reference/config-api/kubelet-config.v1beta1.md",
+          "score": 1.864
+        },
+        {
+          "source": "tasks/administer-cluster/topology-manager.md",
+          "score": 0.862
+        },
+        {
+          "source": "concepts/storage/storage-limits.md",
+          "score": -0.138
+        }
+      ],
+      "top_score": 3.092,
+      "latency_s": 1.04,
+      "hit": false,
+      "rr": 0.0
+    },
+    {
+      "id": "q072",
+      "type": "multi_doc",
+      "question": "How do liveness and readiness probes differ, and what happens to traffic when a readiness probe fails?",
+      "retrieved": [
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 6.721
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 6.679
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 6.558
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 6.456
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 5.498
+        }
+      ],
+      "top_score": 6.721,
+      "latency_s": 1.05,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q073",
+      "type": "multi_doc",
+      "question": "How do Ingress and a LoadBalancer Service differ for exposing an application?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/ingress.md",
+          "score": 5.747
+        },
+        {
+          "source": "concepts/services-networking/ingress.md",
+          "score": 4.655
+        },
+        {
+          "source": "tutorials/services/connect-applications-service.md",
+          "score": 4.235
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": 3.478
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": 2.27
+        }
+      ],
+      "top_score": 5.747,
+      "latency_s": 1.15,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q074",
+      "type": "multi_doc",
+      "question": "How does a StatefulSet get persistent storage for each Pod, and how are the volumes provisioned?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 7.796
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 6.455
+        },
+        {
+          "source": "reference/glossary/statefulset.md",
+          "score": 5.88
+        },
+        {
+          "source": "concepts/workloads/controllers/_index.md",
+          "score": 5.675
+        },
+        {
+          "source": "concepts/workloads/_index.md",
+          "score": 5.183
+        }
+      ],
+      "top_score": 7.796,
+      "latency_s": 1.2,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q075",
+      "type": "multi_doc",
+      "question": "How do ServiceAccounts and RBAC work together to let a Pod call the Kubernetes API?",
+      "retrieved": [
+        {
+          "source": "concepts/security/service-accounts.md",
+          "score": 5.358
+        },
+        {
+          "source": "concepts/security/service-accounts.md",
+          "score": 5.31
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-service-account.md",
+          "score": 4.074
+        },
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": 3.707
+        },
+        {
+          "source": "reference/access-authn-authz/service-accounts-admin.md",
+          "score": 2.994
+        }
+      ],
+      "top_score": 5.358,
+      "latency_s": 1.19,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q076",
+      "type": "multi_doc",
+      "question": "How do taints and nodeSelector differ in controlling where Pods run?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/securing-a-cluster.md",
+          "score": 4.199
+        },
+        {
+          "source": "concepts/windows/user-guide.md",
+          "score": 3.566
+        },
+        {
+          "source": "concepts/scheduling-eviction/assign-pod-node.md",
+          "score": 2.652
+        },
+        {
+          "source": "concepts/windows/user-guide.md",
+          "score": 2.384
+        },
+        {
+          "source": "concepts/scheduling-eviction/assign-pod-node.md",
+          "score": 2.153
+        }
+      ],
+      "top_score": 4.199,
+      "latency_s": 1.05,
+      "hit": true,
+      "rr": 0.3333333333333333
+    },
+    {
+      "id": "q077",
+      "type": "multi_doc",
+      "question": "What happens to Pods when I drain a node, and how can I keep my application available meanwhile?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/safely-drain-node.md",
+          "score": 3.948
+        },
+        {
+          "source": "tasks/administer-cluster/safely-drain-node.md",
+          "score": 3.826
+        },
+        {
+          "source": "concepts/workloads/pods/disruptions.md",
+          "score": 2.319
+        },
+        {
+          "source": "tasks/run-application/configure-pdb.md",
+          "score": 2.251
+        },
+        {
+          "source": "tasks/run-application/run-replicated-stateful-application.md",
+          "score": 2.106
+        }
+      ],
+      "top_score": 3.948,
+      "latency_s": 1.15,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q078",
+      "type": "multi_doc",
+      "question": "What must be in place for the HorizontalPodAutoscaler to scale on CPU utilization?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 6.194
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 4.132
+        },
+        {
+          "source": "concepts/workloads/autoscaling.md",
+          "score": 4.089
+        },
+        {
+          "source": "reference/glossary/horizontal-pod-autoscaler.md",
+          "score": 3.06
+        },
+        {
+          "source": "tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
+          "score": 2.673
+        }
+      ],
+      "top_score": 6.194,
+      "latency_s": 1.07,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q079",
+      "type": "yaml",
+      "question": "Show a Deployment manifest with 3 replicas of nginx:1.14.2.",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 6.572
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 5.145
+        },
+        {
+          "source": "tasks/run-application/run-stateless-application-deployment.md",
+          "score": 3.508
+        }
+      ],
+      "top_score": 6.572,
+      "latency_s": 1.09,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q080",
+      "type": "yaml",
+      "question": "Write a Job manifest that computes pi to 2000 places using perl.",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 5.149
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 2.687
+        },
+        {
+          "source": "tasks/configure-pod-container/translate-compose-kubernetes.md",
+          "score": -2.31
+        },
+        {
+          "source": "tasks/job/coarse-parallel-processing-work-queue.md",
+          "score": -4.294
+        },
+        {
+          "source": "tasks/job/parallel-processing-expansion.md",
+          "score": -5.285
+        }
+      ],
+      "top_score": 5.149,
+      "latency_s": 1.17,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q081",
+      "type": "yaml",
+      "question": "Show a RoleBinding that gives the user jane read access to Pods in the default namespace.",
+      "retrieved": [
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": 7.097
+        },
+        {
+          "source": "reference/access-authn-authz/user-impersonation.md",
+          "score": 4.799
+        },
+        {
+          "source": "reference/access-authn-authz/user-impersonation.md",
+          "score": 4.534
+        },
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": 4.259
+        },
+        {
+          "source": "concepts/security/rbac-good-practices.md",
+          "score": 2.357
+        }
+      ],
+      "top_score": 7.097,
+      "latency_s": 1.25,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q082",
+      "type": "yaml",
+      "question": "Show a Pod that sets an environment variable from a key in a ConfigMap.",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 8.028
+        },
+        {
+          "source": "tutorials/configuration/updating-configuration-via-a-configmap.md",
+          "score": 7.343
+        },
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 7.065
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-pod-configmap.md",
+          "score": 6.555
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-pod-configmap.md",
+          "score": 6.395
+        }
+      ],
+      "top_score": 8.028,
+      "latency_s": 1.26,
+      "hit": true,
+      "rr": 1.0
+    },
+    {
+      "id": "q083",
+      "type": "unanswerable",
+      "question": "How do I set up ArgoCD for GitOps on my cluster?",
+      "retrieved": [
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": -2.467
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md",
+          "score": -2.826
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/setup-ha-etcd-with-kubeadm.md",
+          "score": -3.475
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": -4.415
+        },
+        {
+          "source": "concepts/overview/kubectl.md",
+          "score": -7.924
+        }
+      ],
+      "top_score": -2.467,
+      "latency_s": 1.45
+    },
+    {
+      "id": "q084",
+      "type": "unanswerable",
+      "question": "How do I back up my persistent volumes to S3 with Velero?",
+      "retrieved": [
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 1.656
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 1.52
+        },
+        {
+          "source": "tutorials/stateful-application/mysql-wordpress-persistent-volume.md",
+          "score": -0.569
+        },
+        {
+          "source": "concepts/storage/volumes.md",
+          "score": -1.231
+        },
+        {
+          "source": "tutorials/stateful-application/mysql-wordpress-persistent-volume.md",
+          "score": -1.975
+        }
+      ],
+      "top_score": 1.656,
+      "latency_s": 0.97
+    },
+    {
+      "id": "q085",
+      "type": "unanswerable",
+      "question": "How do I install a Helm chart with custom values?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/helm-chart.md",
+          "score": 0.0
+        },
+        {
+          "source": "reference/tools/_index.md",
+          "score": -0.506
+        },
+        {
+          "source": "tasks/access-application-cluster/web-ui-dashboard.md",
+          "score": -1.851
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": -2.303
+        },
+        {
+          "source": "tutorials/cluster-management/install-use-dra.md",
+          "score": -2.316
+        }
+      ],
+      "top_score": 0.0,
+      "latency_s": 1.44
+    },
+    {
+      "id": "q086",
+      "type": "unanswerable",
+      "question": "What is the default etcd storage quota in a managed GKE cluster?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/configure-upgrade-etcd.md",
+          "score": 0.43
+        },
+        {
+          "source": "concepts/storage/ephemeral-storage.md",
+          "score": -1.007
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/ha-topology.md",
+          "score": -1.294
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": -1.378
+        },
+        {
+          "source": "setup/best-practices/cluster-large.md",
+          "score": -1.953
+        }
+      ],
+      "top_score": 0.43,
+      "latency_s": 1.27
+    },
+    {
+      "id": "q087",
+      "type": "unanswerable",
+      "question": "Which CNI plugin has the best network performance in benchmarks?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/cni.md",
+          "score": -0.15
+        },
+        {
+          "source": "concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+          "score": -0.787
+        },
+        {
+          "source": "concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+          "score": -0.928
+        },
+        {
+          "source": "concepts/services-networking/windows-networking.md",
+          "score": -2.434
+        },
+        {
+          "source": "tasks/administer-cluster/network-policy-provider/antrea-network-policy.md",
+          "score": -3.118
+        }
+      ],
+      "top_score": -0.15,
+      "latency_s": 1.31
+    }
+  ]
+}

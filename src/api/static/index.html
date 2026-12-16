@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KubeAssist: Kubernetes documentation assistant</title>
+  <meta name="description" content="Ask a question about Kubernetes and get an answer written from the official documentation, with the source passages shown beside it.">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <h1>KubeAssist</h1>
+      <span class="model" id="model" title="Language model used for answers"></span>
+    </header>
+
+    <main>
+      <section id="empty">
+        <h2>Ask about Kubernetes</h2>
+        <p>Answers are written from the official documentation, and the passages they rely on appear beside them. Paste a manifest and it is checked for structural mistakes first.</p>
+        <ul>
+          <li><button type="button" data-example="How can I keep new Pods from being placed on one specific node?">How can I keep new Pods from being placed on one specific node?</button></li>
+          <li><button type="button" data-example="What is the difference between a liveness probe and a readiness probe?">What is the difference between a liveness probe and a readiness probe?</button></li>
+          <li><button type="button" data-example="Show a CronJob manifest that runs every 5 minutes.">Show a CronJob manifest that runs every 5 minutes.</button></li>
+          <li><button type="button" data-example="What are the default maxSurge and maxUnavailable values for a Deployment rolling update?">What are the default maxSurge and maxUnavailable values for a Deployment rolling update?</button></li>
+        </ul>
+      </section>
+      <div id="thread"></div>
+      <noscript><p>This page needs JavaScript to send questions.</p></noscript>
+    </main>
+
+    <form id="ask" autocomplete="off">
+      <div class="row">
+        <textarea id="question" rows="1" maxlength="6000" aria-label="Your question" placeholder="Ask a question, or paste a manifest"></textarea>
+        <button id="send" type="submit">Ask</button>
+      </div>
+      <p class="hint">Enter sends, Shift+Enter adds a line. Passwords, tokens and personal data are hidden before anything is sent to the model.</p>
+    </form>
+
+    <footer>
+      <p>Built on the official Kubernetes documentation (kubernetes.io). This is a free-tier demo, so answers can be slow, and each visitor has a request limit. Source links open the matching page on kubernetes.io; a few reference pages may not map exactly.</p>
+    </footer>
+  </div>
+</body>
+</html>

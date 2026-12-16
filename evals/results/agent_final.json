@@ -1,0 +1,1075 @@
+{
+  "config": {
+    "system": "agent",
+    "date": "2026-12-11T10:52:59+00:00",
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "judge_provider": "groq",
+    "judge_model": "openai/gpt-oss-20b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "BAAI/bge-reranker-base",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "indexed_chunks": 15841
+  },
+  "summary": {
+    "all": {
+      "n": 28,
+      "hit_rate": 0.733,
+      "mrr": 0.502,
+      "correctness": 0.867,
+      "faithfulness": 1.0,
+      "false_abstain": 0.133,
+      "abstain_acc": 1.0,
+      "latency_s": 13.986
+    },
+    "lookup": {
+      "n": 12,
+      "hit_rate": 0.75,
+      "mrr": 0.503,
+      "correctness": 0.833,
+      "faithfulness": 1.0,
+      "false_abstain": 0.167,
+      "latency_s": 19.885
+    },
+    "multi_doc": {
+      "n": 2,
+      "hit_rate": 0.5,
+      "mrr": 0.5,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "false_abstain": 0.0,
+      "latency_s": 8.35
+    },
+    "unanswerable": {
+      "n": 13,
+      "abstain_acc": 1.0,
+      "latency_s": 9.111
+    },
+    "yaml": {
+      "n": 1,
+      "hit_rate": 1.0,
+      "mrr": 0.5,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "false_abstain": 0.0,
+      "latency_s": 17.86
+    }
+  },
+  "records": [
+    {
+      "id": "q004",
+      "type": "lookup",
+      "question": "What types of Service can I create?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 3.354
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 1.941
+        },
+        {
+          "source": "concepts/overview/working-with-objects/field-selectors.md",
+          "score": -0.457
+        },
+        {
+          "source": "reference/access-authn-authz/admission-controllers.md",
+          "score": -0.467
+        },
+        {
+          "source": "concepts/services-networking/dual-stack.md",
+          "score": -1.065
+        }
+      ],
+      "top_score": 3.354,
+      "latency_s": 48.94,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "You can create the following Kubernetes Service types:\n\n- **ClusterIP** – the default; the Service is reachable only inside the cluster.  \n- **NodePort** – exposes the Service on a static port on each node’s IP.  \n- **LoadBalancer** – provisions an external load balancer (cloud‑provider‑specific).  \n- **ExternalName** – maps the Service to an external DNS name.\n\nThese are the standard Service types supported by Kubernetes.",
+      "trace": [
+        "route: intent=docs, query='Service type field values'",
+        "retrieve #1: top_score=3.35, files=['service.md', 'service.md', 'field-selectors.md', 'admission-controllers.md', 'dual-stack.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer lists all four service types exactly as in the reference."
+    },
+    {
+      "id": "q017",
+      "type": "lookup",
+      "question": "Which namespaces does Kubernetes start with?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/namespaces.md",
+          "score": 5.614
+        },
+        {
+          "source": "tasks/administer-cluster/namespaces.md",
+          "score": 5.212
+        },
+        {
+          "source": "concepts/overview/working-with-objects/namespaces.md",
+          "score": 3.935
+        },
+        {
+          "source": "tutorials/security/cluster-level-pss.md",
+          "score": 3.463
+        },
+        {
+          "source": "concepts/overview/working-with-objects/namespaces.md",
+          "score": 3.22
+        }
+      ],
+      "top_score": 5.614,
+      "latency_s": 28.5,
+      "hit": true,
+      "rr": 0.3333333333333333,
+      "answer": "Kubernetes starts with four initial namespaces:\n\n1. `default` – the default namespace for objects with no other namespace  \n2. `kube-node-lease` – holds Lease objects for node heartbeats  \n3. `kube-public` – readable by all users, reserved for cluster‑wide public resources  \n4. `kube-system` – contains objects created by the Kubernetes system  \n\n[2]",
+      "trace": [
+        "route: intent=docs, query='default kube-system kube-public namespaces'",
+        "retrieve #1: top_score=5.61, files=['namespaces.md', 'namespaces.md', 'namespaces.md', 'cluster-level-pss.md', 'namespaces.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All claims are supported by the passages and match the reference answer."
+    },
+    {
+      "id": "q019",
+      "type": "lookup",
+      "question": "What is the maximum length of a Kubernetes object name that must be a DNS subdomain?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/dns-pod-service.md",
+          "score": 2.577
+        },
+        {
+          "source": "concepts/scheduling-eviction/pod-priority-preemption.md",
+          "score": 1.298
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 0.414
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": -0.437
+        },
+        {
+          "source": "concepts/overview/working-with-objects/names.md",
+          "score": -1.915
+        }
+      ],
+      "top_score": 2.577,
+      "latency_s": 33.49,
+      "hit": true,
+      "rr": 0.2,
+      "answer": "The maximum length for any Kubernetes object name that must be a DNS subdomain is **253 characters**[5].",
+      "trace": [
+        "route: intent=docs, query='DNS subdomain maximum length Kubernetes'",
+        "retrieve #1: top_score=2.58, files=['dns-pod-service.md', 'pod-priority-preemption.md', 'job.md', 'cron-jobs.md', 'names.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states 253 characters, supported by passage [5] and matches the reference."
+    },
+    {
+      "id": "q020",
+      "type": "lookup",
+      "question": "What is the maximum length of a label value?",
+      "retrieved": [
+        {
+          "source": "concepts/overview/working-with-objects/labels.md",
+          "score": -3.093
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": -3.212
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": -4.027
+        },
+        {
+          "source": "reference/instrumentation/metrics.md",
+          "score": -4.399
+        },
+        {
+          "source": "reference/using-api/declarative-validation.md",
+          "score": -4.551
+        }
+      ],
+      "top_score": -3.093,
+      "latency_s": 37.13,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='label value maximum length'",
+        "retrieve #1: top_score=-3.09, files=['labels.md', 'cron-jobs.md', 'horizontal-pod-autoscale.md', 'metrics.md', 'declarative-validation.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true,
+      "correctness": 0.0
+    },
+    {
+      "id": "q021",
+      "type": "lookup",
+      "question": "What are the Pod Security Standards levels?",
+      "retrieved": [
+        {
+          "source": "concepts/security/pod-security-admission.md",
+          "score": 8.0
+        },
+        {
+          "source": "tutorials/security/cluster-level-pss.md",
+          "score": 5.277
+        },
+        {
+          "source": "tutorials/security/cluster-level-pss.md",
+          "score": 5.0
+        },
+        {
+          "source": "tutorials/security/ns-level-pss.md",
+          "score": 4.633
+        },
+        {
+          "source": "concepts/security/pod-security-admission.md",
+          "score": 4.587
+        }
+      ],
+      "top_score": 8.0,
+      "latency_s": 7.17,
+      "hit": false,
+      "rr": 0.0,
+      "answer": "The Pod Security Standards define three isolation levels for Pods:\n\n1. **Privileged**  \n2. **Baseline**  \n3. **Restricted**  \n\nThese levels specify the strictness of security restrictions applied to Pods. [1]",
+      "trace": [
+        "route: intent=docs, query='Pod Security Standards levels'",
+        "retrieve #1: top_score=8.0, files=['pod-security-admission.md', 'cluster-level-pss.md', 'cluster-level-pss.md', 'ns-level-pss.md', 'pod-security-admission.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly lists all three Pod Security Standards levels as stated in the reference."
+    },
+    {
+      "id": "q022",
+      "type": "lookup",
+      "question": "What happens if no NetworkPolicy exists in a namespace?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 0.9
+        },
+        {
+          "source": "concepts/services-networking/network-policies.md",
+          "score": 0.85
+        },
+        {
+          "source": "reference/glossary/network-policy.md",
+          "score": -1.961
+        },
+        {
+          "source": "tasks/administer-cluster/declare-network-policy.md",
+          "score": -3.355
+        },
+        {
+          "source": "tasks/administer-cluster/declare-network-policy.md",
+          "score": -3.668
+        }
+      ],
+      "top_score": 0.9,
+      "latency_s": 7.82,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "If a namespace has no NetworkPolicy objects, the default behavior is to allow all traffic to and from the pods in that namespace.  In other words, without any policy in place, ingress and egress are unrestricted.",
+      "trace": [
+        "route: intent=docs, query='NetworkPolicy default behavior when none defined'",
+        "retrieve #1: top_score=0.9, files=['network-policies.md', 'network-policies.md', 'network-policy.md', 'declare-network-policy.md', 'declare-network-policy.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states that without a NetworkPolicy all traffic is allowed, which is supported by the context and matches the reference."
+    },
+    {
+      "id": "q038",
+      "type": "multi_doc",
+      "question": "How can I set default CPU and memory for containers in a namespace and also cap the namespace's total resources?",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "score": 6.424
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+          "score": 6.258
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+          "score": 6.013
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+          "score": 4.779
+        },
+        {
+          "source": "tasks/administer-cluster/namespaces.md",
+          "score": 4.107
+        }
+      ],
+      "top_score": 6.424,
+      "latency_s": 8.14,
+      "hit": false,
+      "rr": 0.0,
+      "answer": "To give every container in a namespace a default CPU/memory cap **and** restrict the overall usage of that namespace, create two objects in the same namespace:\n\n1. **`LimitRange`** – defines the per‑container defaults (and optional min/max).  \n2. **`ResourceQuota`** – defines the aggregate limits for the namespace.\n\n```yaml\n# 1. Default limits for every container in the namespace\napiVersion: v1\nkind: LimitRange\nmetadata:\n  name: default-limits\n  namespace: my‑app\nspec:\n  limits:\n  - type: Container\n    default:\n      cpu: 200m          # default CPU limit\n      memory: 256Mi      # default memory limit\n    defaultRequest:\n      cpu: 100m          # default CPU request\n      memory: 128Mi      # default memory request\n    max:\n      cpu: 500m\n      memory: 512Mi\n    min:\n      cpu: 50m\n      memory: 64Mi\n```\n\n> *LimitRange* sets the default values that the control plane applies when a pod or container omits its own limits or requests, as described in the documentation [3] and [4].\n\n```yaml\n# 2. Total resource quota for the namespace\napiVersion: v1\nkind: ResourceQuota\nmetadata:\n  name: namespace-quota\n  namespace: my‑app\nspec:\n  hard:\n    requests.cpu: \"2\"\n    limits.cpu: \"4\"\n    requests.memory: 4Gi\n    limits.memory: 8Gi\n```\n\n> *ResourceQuota* tracks aggregate usage and enforces the hard limits for the namespace, as shown in [1] and discussed in [2].\n\nApply both objects:\n\n```bash\nkubectl apply -f limitrange.yaml\nkubectl apply -f resourcequota.yaml\n```\n\nNow every container in `my‑app` will automatically receive the defaults from the `LimitRange`, and the namespace’s total CPU/memory usage will be bounded by the `ResourceQuota`.",
+      "trace": [
+        "route: intent=docs, query='Namespace default CPU/memory limits LimitRange and total resource quota ResourceQuota'",
+        "retrieve #1: top_score=6.42, files=['quota-memory-cpu-namespace.md', 'quota-memory-cpu-namespace.md', 'memory-default-namespace.md', 'cpu-default-namespace.md', 'namespaces.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states to use LimitRange for defaults and ResourceQuota for caps, matching the reference."
+    },
+    {
+      "id": "q040",
+      "type": "multi_doc",
+      "question": "Which Pods are evicted first when a node runs low on memory, and how are Pods classified for this?",
+      "retrieved": [
+        {
+          "source": "concepts/scheduling-eviction/node-pressure-eviction.md",
+          "score": 3.177
+        },
+        {
+          "source": "concepts/scheduling-eviction/node-pressure-eviction.md",
+          "score": 2.883
+        },
+        {
+          "source": "concepts/cluster-administration/swap-memory-management.md",
+          "score": 1.69
+        },
+        {
+          "source": "concepts/scheduling-eviction/pod-priority-preemption.md",
+          "score": 1.43
+        },
+        {
+          "source": "tasks/administer-cluster/reserve-compute-resources.md",
+          "score": 0.816
+        }
+      ],
+      "top_score": 3.177,
+      "latency_s": 8.56,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "When a node runs low on memory the kubelet evicts pods in the following order:\n\n1. **Pods whose current usage exceeds their requested resources** – these are the first candidates for eviction.  \n2. **Pod priority** – among the pods that exceed requests, those with the lowest priority are evicted first.  \n3. **Amount of usage relative to requests** – if priorities are equal, the pod that uses the largest fraction of its requested memory is evicted first.  \n\nPods are classified by their **Quality‑of‑Service (QoS) class** and **priority class**:\n\n| QoS class | Eviction behavior |\n|-----------|-------------------|\n| **Guaranteed** | Never evicted for resource consumption (requests = limits for all containers). |\n| **Burstable** | Evicted only if usage exceeds requests; otherwise they are evicted last. |\n| **BestEffort** | No requests; evicted first if the node is under pressure. |\n\nThus, the kubelet first evicts BestEffort pods, then Burstable pods that exceed their requests (ordered by priority and usage), and Guaranteed pods are protected from eviction due to memory pressure. [1] [4]",
+      "trace": [
+        "route: intent=docs, query='Kubernetes eviction policy memory pressure pod priority'",
+        "retrieve #1: top_score=3.18, files=['node-pressure-eviction.md', 'node-pressure-eviction.md', 'swap-memory-management.md', 'pod-priority-preemption.md', 'reserve-compute-resources.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All claims are supported by the passages and match the reference answer."
+    },
+    {
+      "id": "q044",
+      "type": "yaml",
+      "question": "How do I set CPU and memory requests and limits on a container in YAML?",
+      "retrieved": [
+        {
+          "source": "concepts/resource-management/resource-managers.md",
+          "score": 6.788
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 5.756
+        },
+        {
+          "source": "concepts/resource-management/resource-managers.md",
+          "score": 5.672
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+          "score": 5.465
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "score": 5.361
+        }
+      ],
+      "top_score": 6.788,
+      "latency_s": 17.86,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "To set CPU and memory requests and limits for a container, add a `resources` section under the container spec and specify `requests` and `limits` values.  \nThe values can be expressed as whole numbers (e.g., `2` for 2 CPUs) or as millicores (`500m` for 0.5 CPU) and memory can be given in Ki, Mi, Gi, etc.\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: example-pod\nspec:\n  containers:\n  - name: my-app\n    image: myrepo/myapp:latest\n    resources:\n      requests:\n        cpu: \"250m\"      # 0.25 CPU\n        memory: \"64Mi\"   # 64 MiB\n      limits:\n        cpu: \"500m\"      # 0.5 CPU\n        memory: \"128Mi\"  # 128 MiB\n```\n\nThis pattern follows the examples in the documentation [2] and the CPU‑manager policy examples [1]. The `requests` define the minimum resources the scheduler guarantees, while the `limits` cap the maximum resources the container can consume.",
+      "trace": [
+        "route: intent=docs, query='container resources requests limits YAML'",
+        "retrieve #1: top_score=6.79, files=['resource-managers.md', 'manage-resources-containers.md', 'resource-managers.md', 'memory-default-namespace.md', 'cpu-constraint-namespace.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer accurately reflects the reference and is supported by the context passages."
+    },
+    {
+      "id": "q057",
+      "type": "lookup",
+      "question": "My pod keeps crashing and restarting. How do I find out why?",
+      "retrieved": [
+        {
+          "source": "setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md",
+          "score": 5.559
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 5.323
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 4.087
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/troubleshooting-kubeadm.md",
+          "score": 3.871
+        },
+        {
+          "source": "reference/config-api/kubelet-config.v1beta1.md",
+          "score": 1.114
+        }
+      ],
+      "top_score": 5.559,
+      "latency_s": 10.89,
+      "hit": false,
+      "rr": 0.0,
+      "answer": "To figure out why a pod is stuck in a crash‑loop, start by inspecting the pod’s state and logs:\n\n```bash\n# Show the pod’s current status, events, and restart count\nkubectl describe pod <pod-name> -n <namespace>\n\n# View the container’s most recent output\nkubectl logs <pod-name> -n <namespace> --previous\n```\n\nThe `describe` output will list any **events** that triggered restarts and the **restart policy**.  \nThe `logs` command shows the last run of the container, which often contains the error that caused the exit.\n\nTypical reasons for a `CrashLoopBackOff` are listed in the documentation:\n\n* Application errors that cause the container to exit.  \n* Configuration errors (wrong env vars, missing files).  \n* Resource constraints (insufficient memory or CPU).  \n* Failing health checks or probes.  \n\nThese are all covered in the pod‑lifecycle docs, which explain that a crash‑loop triggers an exponential back‑off delay and that Kubernetes will keep restarting the container until it succeeds or the back‑off is reset after a successful run for a while [2][3].  \n\nBy checking the pod’s logs and events, you can identify which of these causes applies to your case.",
+      "trace": [
+        "route: intent=docs, query='CrashLoopBackOff pod troubleshooting'",
+        "retrieve #1: top_score=5.56, files=['troubleshooting-kubeadm.md', 'pod-lifecycle.md', 'pod-lifecycle.md', 'troubleshooting-kubeadm.md', 'kubelet-config.v1beta1.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The assistant’s answer fully matches the reference answer’s key points and is supported by the context."
+    },
+    {
+      "id": "q058",
+      "type": "lookup",
+      "question": "How can I keep new Pods from being placed on one specific node?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/taint.md",
+          "score": 6.447
+        },
+        {
+          "source": "concepts/resource-management/dynamic-resource-allocation/device-taints.md",
+          "score": 5.658
+        },
+        {
+          "source": "concepts/scheduling-eviction/assign-pod-node.md",
+          "score": 4.18
+        },
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 4.147
+        },
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 4.134
+        }
+      ],
+      "top_score": 6.447,
+      "latency_s": 10.63,
+      "hit": true,
+      "rr": 0.25,
+      "answer": "To stop new Pods from being scheduled onto a particular node, add a **taint** with the `NoSchedule` effect to that node.  \nPods that do not have a matching toleration will be rejected by the scheduler.\n\n```bash\n# Example: taint node “node1” so that only Pods with a matching toleration can be scheduled\nkubectl taint nodes node1 key=value:NoSchedule\n```\n\n- The `NoSchedule` effect blocks scheduling of any Pod that lacks a toleration for `key=value`[4].  \n- Pods that already run on the node are **not** evicted by this taint; only new scheduling is prevented[5].  \n\nIf you also want to evict existing Pods, use the `NoExecute` effect instead.",
+      "trace": [
+        "route: intent=docs, query='prevent pods from being scheduled on node using taint'",
+        "retrieve #1: top_score=6.45, files=['taint.md', 'device-taints.md', 'assign-pod-node.md', 'taint-and-toleration.md', 'taint-and-toleration.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All statements are supported by the context and match the reference answer."
+    },
+    {
+      "id": "q059",
+      "type": "lookup",
+      "question": "How do I run a task that should run once until it finishes successfully?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 0.988
+        },
+        {
+          "source": "concepts/workloads/_index.md",
+          "score": 0.849
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 0.262
+        },
+        {
+          "source": "tasks/job/indexed-parallel-processing-static.md",
+          "score": -0.42
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -0.496
+        }
+      ],
+      "top_score": 0.988,
+      "latency_s": 12.95,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "Use a **Job**.  \nA Job creates one or more Pods that run until they succeed (or fail).  \nSet `completions: 1` and `parallelism: 1` so the Job will launch a single Pod and\nwait for it to finish successfully before marking the Job as *Complete*.\n\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: single-run-task\nspec:\n  completions: 1          # run only once\n  parallelism: 1          # run only one pod at a time\n  template:\n    spec:\n      containers:\n      - name: task\n        image: my-task-image:latest\n        command: [\"sh\", \"-c\", \"echo Hello, world!\"]\n      restartPolicy: Never\n```\n\nApply it:\n\n```bash\nkubectl apply -f single-run-task.yaml\n```\n\nYou can wait for it to finish:\n\n```bash\nkubectl wait --for=condition=complete --timeout=300s job/single-run-task\n```\n\nOnce the Pod succeeds, the Job’s status becomes `Complete` and the Pod is left\nin the cluster (you can delete it later). This is the standard way to run a\ntask that should run once until it finishes successfully[1][4][5].",
+      "trace": [
+        "route: intent=docs, query='Kubernetes Job run once until success'",
+        "retrieve #1: top_score=0.99, files=['job.md', '_index.md', 'cron-jobs.md', 'indexed-parallel-processing-static.md', 'job.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states to use a Job with completions:1 and parallelism:1, matching the reference and context."
+    },
+    {
+      "id": "q062",
+      "type": "lookup",
+      "question": "How do I make sure one copy of a Pod runs on every node?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 5.568
+        },
+        {
+          "source": "tasks/manage-daemon/create-daemon-set.md",
+          "score": 5.516
+        },
+        {
+          "source": "concepts/workloads/controllers/daemonset.md",
+          "score": 4.085
+        },
+        {
+          "source": "tasks/administer-cluster/safely-drain-node.md",
+          "score": 3.633
+        },
+        {
+          "source": "tasks/manage-daemon/pods-some-nodes.md",
+          "score": 2.757
+        }
+      ],
+      "top_score": 5.568,
+      "latency_s": 14.38,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "Use a **DaemonSet**.  \nA DaemonSet automatically creates one pod on each eligible node and keeps it there, so the pod is guaranteed to run on every node in the cluster.\n\n```yaml\n# example-daemonset.yaml\napiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: my-daemon\nspec:\n  selector:\n    matchLabels:\n      app: my-daemon\n  template:\n    metadata:\n      labels:\n        app: my-daemon\n    spec:\n      containers:\n      - name: my-container\n        image: busybox\n        command: [\"sleep\", \"3600\"]\n```\n\nApply it:\n\n```bash\nkubectl apply -f example-daemonset.yaml\n```\n\nAfter the DaemonSet is created, `kubectl get pods -o wide` will show one pod per node.  \nThis is the standard way to ensure a single copy of a pod runs on every node. [1][2]",
+      "trace": [
+        "route: intent=docs, query='DaemonSet one pod per node'",
+        "retrieve #1: top_score=5.57, files=['daemonset.md', 'create-daemon-set.md', 'daemonset.md', 'safely-drain-node.md', 'pods-some-nodes.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The assistant’s answer correctly states that a DaemonSet ensures one pod per node, matching the reference."
+    },
+    {
+      "id": "q064",
+      "type": "lookup",
+      "question": "What is the difference between resource requests and limits?",
+      "retrieved": [
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": 5.417
+        },
+        {
+          "source": "concepts/resource-management/effective-pod-requests-limits.md",
+          "score": 3.852
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 3.598
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 3.295
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 3.227
+        }
+      ],
+      "top_score": 5.417,
+      "latency_s": 10.49,
+      "hit": true,
+      "rr": 0.25,
+      "answer": "Resource **requests** and **limits** are two distinct ways to describe a container’s resource needs:\n\n| Aspect | Request | Limit |\n|--------|---------|-------|\n| **Purpose** | Used by the scheduler to decide where to place the Pod and to set cgroup guarantees. | Enforced by the kubelet/OS to cap the container’s actual usage. |\n| **Effect on scheduling** | Guarantees that the node has at least this amount of the resource available. | Not considered for scheduling (only the request matters). |\n| **Runtime behavior** | The container is *guaranteed* to receive at least this amount of the resource. | If the container tries to use more than this amount, it is throttled (CPU) or killed (memory). |\n| **Typical values** | Often set lower than the limit to allow the container to use more when available. | Set to the maximum amount the container should ever use. |\n\nIn short, a **request** is a *minimum* guarantee for scheduling and cgroup allocation, while a **limit** is a *maximum* cap enforced at runtime.  \n\nSources: [3], [5]",
+      "trace": [
+        "route: intent=docs, query='resource requests vs limits Kubernetes'",
+        "retrieve #1: top_score=5.42, files=['multi-tenancy.md', 'effective-pod-requests-limits.md', '_index.md', 'manage-resources-containers.md', 'manage-resources-containers.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All statements are supported by the provided passages and accurately reflect the reference answer."
+    },
+    {
+      "id": "q071",
+      "type": "lookup",
+      "question": "What is the recommended maximum number of Pods per node?",
+      "retrieved": [
+        {
+          "source": "reference/config-api/kubelet-config.v1beta1.md",
+          "score": 2.75
+        },
+        {
+          "source": "tasks/administer-cluster/topology-manager.md",
+          "score": 2.123
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 1.594
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 0.894
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "score": 0.378
+        }
+      ],
+      "top_score": 2.75,
+      "latency_s": 16.23,
+      "hit": false,
+      "rr": 0.0,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='recommended maximum pods per node'",
+        "retrieve #1: top_score=2.75, files=['kubelet-config.v1beta1.md', 'topology-manager.md', 'pod-lifecycle.md', 'pod-qos.md', 'memory-constraint-namespace.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true,
+      "correctness": 0.0
+    },
+    {
+      "id": "q049",
+      "type": "unanswerable",
+      "question": "What is the best recipe for pizza dough?",
+      "retrieved": [],
+      "top_score": null,
+      "latency_s": 2.44,
+      "answer": "I don't know based on the documentation. I can only answer questions about Kubernetes.",
+      "trace": [
+        "route: intent=out_of_scope, query='What is the best recipe for pizza dough?'",
+        "respond: out_of_scope, no retrieval"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q050",
+      "type": "unanswerable",
+      "question": "What is the default Pod CIDR in AWS EKS?",
+      "retrieved": [
+        {
+          "source": "reference/config-api/kubelet-config.v1beta1.md",
+          "score": 2.157
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/generated/kubeadm_init/_index.md",
+          "score": 1.565
+        },
+        {
+          "source": "reference/setup-tools/kubeadm/generated/kubeadm_init/kubeadm_init_phase_addon_all.md",
+          "score": 1.146
+        },
+        {
+          "source": "tasks/network/reconfigure-default-service-ip-ranges.md",
+          "score": -0.285
+        },
+        {
+          "source": "tasks/network/reconfigure-default-service-ip-ranges.md",
+          "score": -0.301
+        }
+      ],
+      "top_score": 2.157,
+      "latency_s": 21.75,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='EKS default Pod CIDR'",
+        "retrieve #1: top_score=2.16, files=['kubelet-config.v1beta1.md', '_index.md', 'kubeadm_init_phase_addon_all.md', 'reconfigure-default-service-ip-ranges.md', 'reconfigure-default-service-ip-ranges.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q051",
+      "type": "unanswerable",
+      "question": "How much does a managed GKE cluster cost per month?",
+      "retrieved": [
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": -5.171
+        },
+        {
+          "source": "setup/production-environment/_index.md",
+          "score": -5.594
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": -5.61
+        },
+        {
+          "source": "tasks/administer-cluster/network-policy-provider/calico-network-policy.md",
+          "score": -5.72
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": -5.919
+        }
+      ],
+      "top_score": -5.171,
+      "latency_s": 23.97,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='GKE pricing managed cluster cost'",
+        "retrieve #1: top_score=-5.17, files=['expose-external-ip-address.md', '_index.md', 'multi-tenancy.md', 'calico-network-policy.md', 'expose-external-ip-address.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q052",
+      "type": "unanswerable",
+      "question": "How do I write Terraform code to create an EKS cluster?",
+      "retrieved": [
+        {
+          "source": "setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+          "score": -3.226
+        },
+        {
+          "source": "reference/glossary/kops.md",
+          "score": -4.367
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/install-kubeadm.md",
+          "score": -4.594
+        },
+        {
+          "source": "tasks/administer-cluster/namespaces.md",
+          "score": -4.754
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/create-cluster-kubeadm.md",
+          "score": -4.804
+        }
+      ],
+      "top_score": -3.226,
+      "latency_s": 9.03,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='Create EKS cluster using Terraform'",
+        "retrieve #1: top_score=-3.23, files=['create-cluster-kubeadm.md', 'kops.md', 'install-kubeadm.md', 'namespaces.md', 'create-cluster-kubeadm.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q053",
+      "type": "unanswerable",
+      "question": "When will Kubernetes 2.0 be released?",
+      "retrieved": [
+        {
+          "source": "contribute/new-content/new-features.md",
+          "score": 1.128
+        },
+        {
+          "source": "concepts/scheduling-eviction/kube-scheduler.md",
+          "score": -0.919
+        },
+        {
+          "source": "concepts/scheduling-eviction/scheduler-perf-tuning.md",
+          "score": -1.3
+        },
+        {
+          "source": "contribute/blog/submission.md",
+          "score": -1.891
+        },
+        {
+          "source": "contribute/advanced.md",
+          "score": -1.978
+        }
+      ],
+      "top_score": 1.128,
+      "latency_s": 6.98,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='Kubernetes 2.0 release schedule'",
+        "retrieve #1: top_score=1.13, files=['new-features.md', 'kube-scheduler.md', 'scheduler-perf-tuning.md', 'submission.md', 'advanced.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q054",
+      "type": "unanswerable",
+      "question": "How do I train a PyTorch model on Kubernetes using Kubeflow Pipelines?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -0.308
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": -2.039
+        },
+        {
+          "source": "tasks/debug/debug-cluster/resource-metrics-pipeline.md",
+          "score": -3.585
+        },
+        {
+          "source": "reference/kubectl/_index.md",
+          "score": -4.797
+        },
+        {
+          "source": "tasks/debug/debug-cluster/resource-metrics-pipeline.md",
+          "score": -6.135
+        }
+      ],
+      "top_score": -0.308,
+      "latency_s": 8.53,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='Kubeflow Pipelines PyTorch training example'",
+        "retrieve #1: top_score=-0.31, files=['job.md', 'job.md', 'resource-metrics-pipeline.md', '_index.md', 'resource-metrics-pipeline.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q055",
+      "type": "unanswerable",
+      "question": "Who is the current CEO of the CNCF?",
+      "retrieved": [],
+      "top_score": null,
+      "latency_s": 1.22,
+      "answer": "I don't know based on the documentation. I can only answer questions about Kubernetes.",
+      "trace": [
+        "route: intent=out_of_scope, query='Who is the current CEO of the CNCF?'",
+        "respond: out_of_scope, no retrieval"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q056",
+      "type": "unanswerable",
+      "question": "How do I configure overlay networking in Docker Swarm?",
+      "retrieved": [],
+      "top_score": null,
+      "latency_s": 0.73,
+      "answer": "I don't know based on the documentation. I can only answer questions about Kubernetes.",
+      "trace": [
+        "route: intent=out_of_scope, query='How do I configure overlay networking in Docker Swarm?'",
+        "respond: out_of_scope, no retrieval"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q083",
+      "type": "unanswerable",
+      "question": "How do I set up ArgoCD for GitOps on my cluster?",
+      "retrieved": [
+        {
+          "source": "reference/config-api/kubeadm-config.v1beta3.md",
+          "score": -2.616
+        },
+        {
+          "source": "reference/config-api/kubeadm-config.v1beta4.md",
+          "score": -3.022
+        },
+        {
+          "source": "reference/glossary/kops.md",
+          "score": -3.152
+        },
+        {
+          "source": "reference/kubectl/introduction.md",
+          "score": -4.152
+        },
+        {
+          "source": "reference/access-authn-authz/rbac.md",
+          "score": -4.451
+        }
+      ],
+      "top_score": -2.616,
+      "latency_s": 10.86,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='install ArgoCD GitOps on Kubernetes cluster'",
+        "retrieve #1: top_score=-2.62, files=['kubeadm-config.v1beta3.md', 'kubeadm-config.v1beta4.md', 'kops.md', 'introduction.md', 'rbac.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q084",
+      "type": "unanswerable",
+      "question": "How do I back up my persistent volumes to S3 with Velero?",
+      "retrieved": [
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": -4.157
+        },
+        {
+          "source": "concepts/storage/storage-classes.md",
+          "score": -4.186
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": -4.484
+        },
+        {
+          "source": "concepts/security/multi-tenancy.md",
+          "score": -4.518
+        },
+        {
+          "source": "tutorials/configuration/configure-persistent-volume-storage.md",
+          "score": -4.527
+        }
+      ],
+      "top_score": -4.157,
+      "latency_s": 7.82,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='Velero backup persistent volumes to S3'",
+        "retrieve #1: top_score=-4.16, files=['persistent-volumes.md', 'storage-classes.md', 'persistent-volumes.md', 'multi-tenancy.md', 'configure-persistent-volume-storage.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q085",
+      "type": "unanswerable",
+      "question": "How do I install a Helm chart with custom values?",
+      "retrieved": [
+        {
+          "source": "reference/kubectl/generated/kubectl_kustomize/_index.md",
+          "score": 1.227
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_kustomize/_index.md",
+          "score": -0.589
+        },
+        {
+          "source": "tasks/configure-pod-container/translate-compose-kubernetes.md",
+          "score": -1.156
+        },
+        {
+          "source": "reference/glossary/helm-chart.md",
+          "score": -1.564
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": -2.32
+        }
+      ],
+      "top_score": 1.227,
+      "latency_s": 9.52,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='install Helm chart custom values'",
+        "retrieve #1: top_score=1.23, files=['_index.md', '_index.md', 'translate-compose-kubernetes.md', 'helm-chart.md', 'management.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q086",
+      "type": "unanswerable",
+      "question": "What is the default etcd storage quota in a managed GKE cluster?",
+      "retrieved": [
+        {
+          "source": "setup/best-practices/cluster-large.md",
+          "score": -1.297
+        },
+        {
+          "source": "tutorials/stateless-application/expose-external-ip-address.md",
+          "score": -1.917
+        },
+        {
+          "source": "tasks/administer-cluster/configure-upgrade-etcd.md",
+          "score": -2.514
+        },
+        {
+          "source": "tasks/administer-cluster/limit-storage-consumption.md",
+          "score": -2.676
+        },
+        {
+          "source": "setup/production-environment/tools/kubeadm/ha-topology.md",
+          "score": -2.862
+        }
+      ],
+      "top_score": -1.297,
+      "latency_s": 7.6,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='default etcd storage quota GKE managed cluster'",
+        "retrieve #1: top_score=-1.3, files=['cluster-large.md', 'expose-external-ip-address.md', 'configure-upgrade-etcd.md', 'limit-storage-consumption.md', 'ha-topology.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    },
+    {
+      "id": "q087",
+      "type": "unanswerable",
+      "question": "Which CNI plugin has the best network performance in benchmarks?",
+      "retrieved": [
+        {
+          "source": "concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+          "score": 1.887
+        },
+        {
+          "source": "reference/glossary/cni.md",
+          "score": 1.594
+        },
+        {
+          "source": "concepts/cluster-administration/addons.md",
+          "score": 0.941
+        },
+        {
+          "source": "concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+          "score": 0.36
+        },
+        {
+          "source": "concepts/architecture/_index.md",
+          "score": -0.083
+        }
+      ],
+      "top_score": 1.887,
+      "latency_s": 7.99,
+      "answer": "I don't know based on the documentation.",
+      "trace": [
+        "route: intent=docs, query='CNI plugin network performance benchmarks'",
+        "retrieve #1: top_score=1.89, files=['network-plugins.md', 'cni.md', 'addons.md', 'network-plugins.md', '_index.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": true
+    }
+  ]
+}

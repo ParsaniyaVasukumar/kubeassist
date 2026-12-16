@@ -1,0 +1,42 @@
+# Fails the build if retrieval quality drops. Free to run: no LLM calls, so it needs no API key.
+# The LLM-judged metrics (correctness, faithfulness) cost API tokens and are run by hand: see README.
+name: Retrieval gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/retrieval/**", "src/ingestion/**", "data/index/**", "evals/**"]
+
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      INDEX_BACKEND: array
+      RERANK_MODEL: cross-encoder/ms-marco-MiniLM-L-6-v2
+      HF_HOME: ${{ github.workspace }}/.hf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-deploy.txt
+      - uses: actions/cache@v4
+        with:
+          path: .hf
+          key: hf-models-bge-small-minilm-v1
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-deploy.txt tqdm
+      - name: Retrieval-only evaluation (87 questions)
+        run: python -m evals.run_eval --system reranked_cap2 --retrieval-only --name ci_retrieval
+      - name: Quality gate
+        run: python -m evals.check_gate ci_retrieval --min hit_rate=0.88 --min mrr=0.75
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-results
+          path: evals/results/ci_retrieval.json

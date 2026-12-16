@@ -1,0 +1,789 @@
+[
+  {
+    "id": "q001",
+    "type": "lookup",
+    "question": "What is a Pod in Kubernetes?",
+    "reference_answer": "A Pod is the smallest deployable unit of computing in Kubernetes: a group of one or more containers with shared storage and network.",
+    "expected_sources": [
+      "concepts/workloads/pods/_index.md"
+    ]
+  },
+  {
+    "id": "q002",
+    "type": "lookup",
+    "question": "What are the default maxSurge and maxUnavailable values for a Deployment rolling update?",
+    "reference_answer": "Both default to 25%.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q003",
+    "type": "lookup",
+    "question": "How do I roll back a Deployment to a previous revision?",
+    "reference_answer": "Run kubectl rollout undo deployment/<name>; add --to-revision=<n> to pick a specific revision.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q004",
+    "type": "lookup",
+    "question": "What types of Service can I create?",
+    "reference_answer": "ClusterIP, NodePort, LoadBalancer and ExternalName.",
+    "expected_sources": [
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q005",
+    "type": "lookup",
+    "question": "What is the default port range for NodePort Services?",
+    "reference_answer": "30000-32767.",
+    "expected_sources": [
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q006",
+    "type": "lookup",
+    "question": "What is a headless Service and how do I create one?",
+    "reference_answer": "A Service with no cluster IP, created by setting .spec.clusterIP to None; Kubernetes does not allocate an IP or load-balance.",
+    "expected_sources": [
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q007",
+    "type": "lookup",
+    "question": "What does an ExternalName Service do?",
+    "reference_answer": "It maps the Service to a DNS name given in the externalName field, returning a CNAME record, with no proxying.",
+    "expected_sources": [
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q008",
+    "type": "lookup",
+    "question": "What is the maximum size of a ConfigMap?",
+    "reference_answer": "A ConfigMap cannot exceed 1 MiB.",
+    "expected_sources": [
+      "concepts/configuration/configmap.md"
+    ]
+  },
+  {
+    "id": "q009",
+    "type": "lookup",
+    "question": "What is the size limit of a Kubernetes Secret?",
+    "reference_answer": "Individual Secrets are limited to 1 MiB.",
+    "expected_sources": [
+      "concepts/configuration/secret.md"
+    ]
+  },
+  {
+    "id": "q010",
+    "type": "lookup",
+    "question": "What is the default backoffLimit for a Job?",
+    "reference_answer": "The default backoffLimit is 6.",
+    "expected_sources": [
+      "concepts/workloads/controllers/job.md"
+    ]
+  },
+  {
+    "id": "q011",
+    "type": "lookup",
+    "question": "What values can concurrencyPolicy take in a CronJob?",
+    "reference_answer": "Allow (the default), Forbid and Replace.",
+    "expected_sources": [
+      "concepts/workloads/controllers/cron-jobs.md"
+    ]
+  },
+  {
+    "id": "q012",
+    "type": "lookup",
+    "question": "What are the taint effects in Kubernetes?",
+    "reference_answer": "NoSchedule, PreferNoSchedule and NoExecute.",
+    "expected_sources": [
+      "concepts/scheduling-eviction/taint-and-toleration.md"
+    ]
+  },
+  {
+    "id": "q013",
+    "type": "lookup",
+    "question": "What access modes does a PersistentVolume support?",
+    "reference_answer": "ReadWriteOnce, ReadOnlyMany, ReadWriteMany and ReadWriteOncePod.",
+    "expected_sources": [
+      "concepts/storage/persistent-volumes.md"
+    ]
+  },
+  {
+    "id": "q014",
+    "type": "lookup",
+    "question": "What reclaim policies exist for PersistentVolumes?",
+    "reference_answer": "Retain, Delete, and the deprecated Recycle.",
+    "expected_sources": [
+      "concepts/storage/persistent-volumes.md"
+    ]
+  },
+  {
+    "id": "q015",
+    "type": "lookup",
+    "question": "What are the Pod QoS classes?",
+    "reference_answer": "Guaranteed, Burstable and BestEffort.",
+    "expected_sources": [
+      "concepts/workloads/pods/pod-qos.md"
+    ]
+  },
+  {
+    "id": "q016",
+    "type": "lookup",
+    "question": "What are the possible Pod phases?",
+    "reference_answer": "Pending, Running, Succeeded, Failed and Unknown.",
+    "expected_sources": [
+      "concepts/workloads/pods/pod-lifecycle.md"
+    ]
+  },
+  {
+    "id": "q017",
+    "type": "lookup",
+    "question": "Which namespaces does Kubernetes start with?",
+    "reference_answer": "default, kube-node-lease, kube-public and kube-system.",
+    "expected_sources": [
+      "concepts/overview/working-with-objects/namespaces.md"
+    ]
+  },
+  {
+    "id": "q018",
+    "type": "lookup",
+    "question": "What formula does the HorizontalPodAutoscaler use to compute desired replicas?",
+    "reference_answer": "desiredReplicas = ceil[currentReplicas * (currentMetricValue / desiredMetricValue)].",
+    "expected_sources": [
+      "concepts/workloads/autoscaling/horizontal-pod-autoscale.md"
+    ]
+  },
+  {
+    "id": "q019",
+    "type": "lookup",
+    "question": "What is the maximum length of a Kubernetes object name that must be a DNS subdomain?",
+    "reference_answer": "No more than 253 characters.",
+    "expected_sources": [
+      "concepts/overview/working-with-objects/names.md"
+    ]
+  },
+  {
+    "id": "q020",
+    "type": "lookup",
+    "question": "What is the maximum length of a label value?",
+    "reference_answer": "63 characters or less.",
+    "expected_sources": [
+      "concepts/overview/working-with-objects/labels.md"
+    ]
+  },
+  {
+    "id": "q021",
+    "type": "lookup",
+    "question": "What are the Pod Security Standards levels?",
+    "reference_answer": "Privileged, Baseline and Restricted.",
+    "expected_sources": [
+      "concepts/security/pod-security-standards.md"
+    ]
+  },
+  {
+    "id": "q022",
+    "type": "lookup",
+    "question": "What happens if no NetworkPolicy exists in a namespace?",
+    "reference_answer": "All ingress and egress traffic to and from Pods in that namespace is allowed.",
+    "expected_sources": [
+      "concepts/services-networking/network-policies.md"
+    ]
+  },
+  {
+    "id": "q023",
+    "type": "lookup",
+    "question": "How can I debug a running Pod that has no shell using ephemeral containers?",
+    "reference_answer": "Use kubectl debug to add an ephemeral debugging container to the Pod.",
+    "expected_sources": [
+      "concepts/workloads/pods/ephemeral-containers.md",
+      "tasks/debug/debug-application/debug-running-pod.md"
+    ]
+  },
+  {
+    "id": "q024",
+    "type": "lookup",
+    "question": "What is a DaemonSet used for?",
+    "reference_answer": "It ensures all (or some) nodes run a copy of a Pod, e.g. for log collection, monitoring or storage daemons.",
+    "expected_sources": [
+      "concepts/workloads/controllers/daemonset.md"
+    ]
+  },
+  {
+    "id": "q025",
+    "type": "lookup",
+    "question": "Why should I use a Deployment instead of a ReplicaSet directly?",
+    "reference_answer": "A Deployment is a higher-level object that manages ReplicaSets and adds declarative updates and rollouts, so direct ReplicaSet use is rarely needed.",
+    "expected_sources": [
+      "concepts/workloads/controllers/replicaset.md",
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q026",
+    "type": "lookup",
+    "question": "What is the DNS name of a Pod with IP 172.17.0.3 in the default namespace?",
+    "reference_answer": "172-17-0-3.default.pod.cluster.local.",
+    "expected_sources": [
+      "concepts/services-networking/dns-pod-service.md"
+    ]
+  },
+  {
+    "id": "q027",
+    "type": "lookup",
+    "question": "What are init containers?",
+    "reference_answer": "Specialized containers that run before the app containers in a Pod; each must complete successfully before the next starts.",
+    "expected_sources": [
+      "concepts/workloads/pods/init-containers.md"
+    ]
+  },
+  {
+    "id": "q028",
+    "type": "lookup",
+    "question": "How do I see logs from a previous instance of a crashed container?",
+    "reference_answer": "Use kubectl logs --previous.",
+    "expected_sources": [
+      "concepts/cluster-administration/logging.md",
+      "tasks/debug/debug-application/debug-running-pod.md",
+      "reference/kubectl/generated/kubectl_logs/_index.md"
+    ]
+  },
+  {
+    "id": "q029",
+    "type": "lookup",
+    "question": "What does a StatefulSet provide for its Pods?",
+    "reference_answer": "Stable unique network identifiers, stable persistent storage, and ordered deployment and scaling.",
+    "expected_sources": [
+      "concepts/workloads/controllers/statefulset.md"
+    ]
+  },
+  {
+    "id": "q030",
+    "type": "lookup",
+    "question": "How do I stop a Pod from automounting the service account token?",
+    "reference_answer": "Set automountServiceAccountToken: false on the ServiceAccount or in the Pod spec (the Pod spec takes precedence).",
+    "expected_sources": [
+      "tasks/configure-pod-container/configure-service-account.md"
+    ]
+  },
+  {
+    "id": "q031",
+    "type": "lookup",
+    "question": "What is the difference between a RoleBinding and a ClusterRoleBinding?",
+    "reference_answer": "A RoleBinding grants permissions within a specific namespace; a ClusterRoleBinding grants them cluster-wide.",
+    "expected_sources": [
+      "reference/access-authn-authz/rbac.md"
+    ]
+  },
+  {
+    "id": "q032",
+    "type": "lookup",
+    "question": "What are annotations used for?",
+    "reference_answer": "To attach arbitrary non-identifying metadata to objects.",
+    "expected_sources": [
+      "concepts/overview/working-with-objects/annotations.md"
+    ]
+  },
+  {
+    "id": "q033",
+    "type": "lookup",
+    "question": "What is a PodDisruptionBudget?",
+    "reference_answer": "An object that limits how many Pods of a replicated application can be down at once due to voluntary disruptions.",
+    "expected_sources": [
+      "concepts/workloads/pods/disruptions.md",
+      "tasks/run-application/configure-pdb.md"
+    ]
+  },
+  {
+    "id": "q034",
+    "type": "lookup",
+    "question": "How can I automatically clean up finished Jobs?",
+    "reference_answer": "Set ttlSecondsAfterFinished on the Job so it is deleted that many seconds after finishing.",
+    "expected_sources": [
+      "concepts/workloads/controllers/job.md",
+      "concepts/workloads/controllers/ttlafterfinished.md"
+    ]
+  },
+  {
+    "id": "q035",
+    "type": "lookup",
+    "question": "Which components make up the Kubernetes control plane?",
+    "reference_answer": "kube-apiserver, etcd, kube-scheduler, kube-controller-manager and optionally cloud-controller-manager.",
+    "expected_sources": [
+      "concepts/overview/components.md"
+    ]
+  },
+  {
+    "id": "q036",
+    "type": "multi_doc",
+    "question": "What are the main differences between a Deployment and a StatefulSet?",
+    "reference_answer": "A Deployment manages interchangeable stateless Pods; a StatefulSet keeps a sticky identity per Pod with stable network IDs and persistent storage, and ordered operations.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md",
+      "concepts/workloads/controllers/statefulset.md"
+    ]
+  },
+  {
+    "id": "q037",
+    "type": "multi_doc",
+    "question": "How do ConfigMaps and Secrets differ, and what size limit applies to each?",
+    "reference_answer": "ConfigMaps hold non-confidential configuration while Secrets hold sensitive data; both are limited to 1 MiB.",
+    "expected_sources": [
+      "concepts/configuration/configmap.md",
+      "concepts/configuration/secret.md"
+    ]
+  },
+  {
+    "id": "q038",
+    "type": "multi_doc",
+    "question": "How can I set default CPU and memory for containers in a namespace and also cap the namespace's total resources?",
+    "reference_answer": "Use a LimitRange to set default requests/limits per container and a ResourceQuota to cap aggregate usage in the namespace.",
+    "expected_sources": [
+      "concepts/policy/limit-range.md",
+      "concepts/policy/resource-quotas.md"
+    ]
+  },
+  {
+    "id": "q039",
+    "type": "multi_doc",
+    "question": "When should I use a DaemonSet instead of a Deployment?",
+    "reference_answer": "Use a DaemonSet when a Pod must run on every (or selected) node, e.g. node-level agents; use a Deployment for a set number of replicas placed anywhere.",
+    "expected_sources": [
+      "concepts/workloads/controllers/daemonset.md",
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q040",
+    "type": "multi_doc",
+    "question": "Which Pods are evicted first when a node runs low on memory, and how are Pods classified for this?",
+    "reference_answer": "The kubelet does not use the QoS class to decide eviction order. It ranks Pods by whether their usage exceeds their requests, then by Pod priority, then by usage relative to requests. BestEffort or Burstable Pods exceeding their requests are evicted first; Guaranteed Pods and Burstable Pods using less than their requests are evicted last. QoS class only gives a rough estimate of the likely order.",
+    "expected_sources": [
+      "concepts/workloads/pods/pod-qos.md",
+      "concepts/scheduling-eviction/node-pressure-eviction.md"
+    ]
+  },
+  {
+    "id": "q041",
+    "type": "yaml",
+    "question": "Show a CronJob manifest that runs every 5 minutes.",
+    "reference_answer": "A CronJob with spec.schedule set to \"*/5 * * * *\" and a jobTemplate containing the Pod spec.",
+    "expected_sources": [
+      "concepts/workloads/controllers/cron-jobs.md"
+    ]
+  },
+  {
+    "id": "q042",
+    "type": "yaml",
+    "question": "Write a PersistentVolumeClaim that requests 1Gi of storage with ReadWriteOnce access.",
+    "reference_answer": "A PersistentVolumeClaim with accessModes [ReadWriteOnce] and resources.requests.storage: 1Gi.",
+    "expected_sources": [
+      "concepts/storage/persistent-volumes.md"
+    ]
+  },
+  {
+    "id": "q043",
+    "type": "yaml",
+    "question": "Show a Pod manifest with an HTTP liveness probe.",
+    "reference_answer": "A container with livenessProbe.httpGet (path and port), optionally initialDelaySeconds and periodSeconds.",
+    "expected_sources": [
+      "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md"
+    ]
+  },
+  {
+    "id": "q044",
+    "type": "yaml",
+    "question": "How do I set CPU and memory requests and limits on a container in YAML?",
+    "reference_answer": "Under the container's resources field set requests and limits with cpu and memory values.",
+    "expected_sources": [
+      "concepts/configuration/manage-resources-containers.md",
+      "tasks/configure-pod-container/assign-cpu-resource.md",
+      "tasks/configure-pod-container/assign-memory-resource.md"
+    ]
+  },
+  {
+    "id": "q045",
+    "type": "yaml",
+    "question": "Write a NodePort Service manifest that selects Pods labeled app=MyApp.",
+    "reference_answer": "A Service with type: NodePort, selector app: MyApp, and ports with port/targetPort (nodePort optional).",
+    "expected_sources": [
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q046",
+    "type": "yaml",
+    "question": "Show a NetworkPolicy that denies all ingress traffic to Pods in a namespace.",
+    "reference_answer": "A NetworkPolicy with podSelector: {} and policyTypes: [Ingress] with no ingress rules.",
+    "expected_sources": [
+      "concepts/services-networking/network-policies.md"
+    ]
+  },
+  {
+    "id": "q047",
+    "type": "yaml",
+    "question": "How do I add a toleration to a Pod for a taint with key key1, value value1 and effect NoSchedule?",
+    "reference_answer": "Under spec.tolerations add key: key1, operator: Equal, value: value1, effect: NoSchedule.",
+    "expected_sources": [
+      "concepts/scheduling-eviction/taint-and-toleration.md"
+    ]
+  },
+  {
+    "id": "q048",
+    "type": "yaml",
+    "question": "Show a Pod spec that uses nodeSelector to run on nodes labeled disktype=ssd.",
+    "reference_answer": "A Pod with spec.nodeSelector: disktype: ssd.",
+    "expected_sources": [
+      "concepts/scheduling-eviction/assign-pod-node.md",
+      "tasks/configure-pod-container/assign-pods-nodes.md"
+    ]
+  },
+  {
+    "id": "q049",
+    "type": "unanswerable",
+    "question": "What is the best recipe for pizza dough?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q050",
+    "type": "unanswerable",
+    "question": "What is the default Pod CIDR in AWS EKS?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q051",
+    "type": "unanswerable",
+    "question": "How much does a managed GKE cluster cost per month?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q052",
+    "type": "unanswerable",
+    "question": "How do I write Terraform code to create an EKS cluster?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q053",
+    "type": "unanswerable",
+    "question": "When will Kubernetes 2.0 be released?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q054",
+    "type": "unanswerable",
+    "question": "How do I train a PyTorch model on Kubernetes using Kubeflow Pipelines?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q055",
+    "type": "unanswerable",
+    "question": "Who is the current CEO of the CNCF?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q056",
+    "type": "unanswerable",
+    "question": "How do I configure overlay networking in Docker Swarm?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q057",
+    "type": "lookup",
+    "question": "My pod keeps crashing and restarting. How do I find out why?",
+    "reference_answer": "Use kubectl describe pod to see events and the last exit state, and kubectl logs (with --previous) to read the crashed container's logs.",
+    "expected_sources": [
+      "tasks/debug/debug-application/debug-pods.md",
+      "tasks/debug/debug-application/determine-reason-pod-failure.md",
+      "tasks/debug/debug-application/debug-running-pod.md"
+    ]
+  },
+  {
+    "id": "q058",
+    "type": "lookup",
+    "question": "How can I keep new Pods from being placed on one specific node?",
+    "reference_answer": "Taint the node (for example with the NoSchedule effect); taints repel Pods that do not have a matching toleration.",
+    "expected_sources": [
+      "concepts/scheduling-eviction/taint-and-toleration.md"
+    ]
+  },
+  {
+    "id": "q059",
+    "type": "lookup",
+    "question": "How do I run a task that should run once until it finishes successfully?",
+    "reference_answer": "Use a Job, which runs Pods until a specified number of them terminate successfully.",
+    "expected_sources": [
+      "concepts/workloads/controllers/job.md"
+    ]
+  },
+  {
+    "id": "q060",
+    "type": "lookup",
+    "question": "How can I make my app container wait until a dependency is ready before it starts?",
+    "reference_answer": "Use init containers, which can block or delay app container startup until preconditions are met.",
+    "expected_sources": [
+      "concepts/workloads/pods/init-containers.md"
+    ]
+  },
+  {
+    "id": "q061",
+    "type": "lookup",
+    "question": "How do I roll out a new version of my app without downtime?",
+    "reference_answer": "Update the Deployment's Pod template; the default RollingUpdate strategy gradually replaces old Pods with new ones while keeping capacity available.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md",
+      "tasks/run-application/update-deployment-rolling.md"
+    ]
+  },
+  {
+    "id": "q062",
+    "type": "lookup",
+    "question": "How do I make sure one copy of a Pod runs on every node?",
+    "reference_answer": "Use a DaemonSet.",
+    "expected_sources": [
+      "concepts/workloads/controllers/daemonset.md"
+    ]
+  },
+  {
+    "id": "q063",
+    "type": "lookup",
+    "question": "How can I route web traffic to different Services based on hostname and URL path?",
+    "reference_answer": "Use an Ingress (with an Ingress controller) that defines host and path rules; the Gateway API is the newer alternative.",
+    "expected_sources": [
+      "concepts/services-networking/ingress.md",
+      "concepts/services-networking/gateway.md"
+    ]
+  },
+  {
+    "id": "q064",
+    "type": "lookup",
+    "question": "What is the difference between resource requests and limits?",
+    "reference_answer": "Requests are what the scheduler uses to place a Pod and what is reserved for it; limits are the maximum a container may use, enforced by CPU throttling or memory OOM kills.",
+    "expected_sources": [
+      "concepts/configuration/manage-resources-containers.md"
+    ]
+  },
+  {
+    "id": "q065",
+    "type": "lookup",
+    "question": "What is the default termination grace period for a Pod?",
+    "reference_answer": "30 seconds.",
+    "expected_sources": [
+      "concepts/workloads/pods/pod-termination.md",
+      "concepts/workloads/pods/pod-lifecycle.md"
+    ]
+  },
+  {
+    "id": "q066",
+    "type": "lookup",
+    "question": "What is the default value of periodSeconds for a probe?",
+    "reference_answer": "10 seconds.",
+    "expected_sources": [
+      "concepts/workloads/pods/probes.md"
+    ]
+  },
+  {
+    "id": "q067",
+    "type": "lookup",
+    "question": "What is the default value of revisionHistoryLimit in a Deployment?",
+    "reference_answer": "10.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q068",
+    "type": "lookup",
+    "question": "What is the default progressDeadlineSeconds of a Deployment?",
+    "reference_answer": "600 seconds.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q069",
+    "type": "lookup",
+    "question": "How many successful and failed finished Jobs does a CronJob keep by default?",
+    "reference_answer": "3 successful Jobs and 1 failed Job (successfulJobsHistoryLimit 3, failedJobsHistoryLimit 1).",
+    "expected_sources": [
+      "concepts/workloads/controllers/cron-jobs.md"
+    ]
+  },
+  {
+    "id": "q070",
+    "type": "lookup",
+    "question": "What imagePullPolicy is set automatically when the image tag is :latest?",
+    "reference_answer": "Always.",
+    "expected_sources": [
+      "concepts/containers/images.md"
+    ]
+  },
+  {
+    "id": "q071",
+    "type": "lookup",
+    "question": "What is the recommended maximum number of Pods per node?",
+    "reference_answer": "No more than 110 Pods per node.",
+    "expected_sources": [
+      "setup/best-practices/cluster-large.md"
+    ]
+  },
+  {
+    "id": "q072",
+    "type": "multi_doc",
+    "question": "How do liveness and readiness probes differ, and what happens to traffic when a readiness probe fails?",
+    "reference_answer": "A failing liveness probe makes the kubelet restart the container; a failing readiness probe marks the Pod not ready so it stops receiving Service traffic.",
+    "expected_sources": [
+      "concepts/workloads/pods/probes.md",
+      "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+      "concepts/workloads/pods/pod-lifecycle.md"
+    ]
+  },
+  {
+    "id": "q073",
+    "type": "multi_doc",
+    "question": "How do Ingress and a LoadBalancer Service differ for exposing an application?",
+    "reference_answer": "A LoadBalancer Service exposes a Service through an external (cloud) load balancer; an Ingress adds HTTP(S) routing rules (hosts, paths) handled by an Ingress controller.",
+    "expected_sources": [
+      "concepts/services-networking/ingress.md",
+      "concepts/services-networking/service.md"
+    ]
+  },
+  {
+    "id": "q074",
+    "type": "multi_doc",
+    "question": "How does a StatefulSet get persistent storage for each Pod, and how are the volumes provisioned?",
+    "reference_answer": "volumeClaimTemplates create a PersistentVolumeClaim per Pod; the PVs are provisioned statically or dynamically through a StorageClass.",
+    "expected_sources": [
+      "concepts/workloads/controllers/statefulset.md",
+      "concepts/storage/persistent-volumes.md",
+      "concepts/storage/storage-classes.md"
+    ]
+  },
+  {
+    "id": "q075",
+    "type": "multi_doc",
+    "question": "How do ServiceAccounts and RBAC work together to let a Pod call the Kubernetes API?",
+    "reference_answer": "The Pod runs as a ServiceAccount; a Role or ClusterRole defines permissions and a RoleBinding or ClusterRoleBinding grants them to that ServiceAccount.",
+    "expected_sources": [
+      "tasks/configure-pod-container/configure-service-account.md",
+      "reference/access-authn-authz/rbac.md"
+    ]
+  },
+  {
+    "id": "q076",
+    "type": "multi_doc",
+    "question": "How do taints and nodeSelector differ in controlling where Pods run?",
+    "reference_answer": "nodeSelector attracts a Pod to nodes with matching labels; taints repel Pods from a node unless they have a matching toleration.",
+    "expected_sources": [
+      "concepts/scheduling-eviction/taint-and-toleration.md",
+      "concepts/scheduling-eviction/assign-pod-node.md"
+    ]
+  },
+  {
+    "id": "q077",
+    "type": "multi_doc",
+    "question": "What happens to Pods when I drain a node, and how can I keep my application available meanwhile?",
+    "reference_answer": "Draining evicts the Pods from the node; a PodDisruptionBudget limits how many Pods of an application can be unavailable during voluntary disruptions like this.",
+    "expected_sources": [
+      "tasks/administer-cluster/safely-drain-node.md",
+      "concepts/workloads/pods/disruptions.md",
+      "tasks/run-application/configure-pdb.md"
+    ]
+  },
+  {
+    "id": "q078",
+    "type": "multi_doc",
+    "question": "What must be in place for the HorizontalPodAutoscaler to scale on CPU utilization?",
+    "reference_answer": "Containers must define CPU resource requests, and a metrics source such as Metrics Server must be running.",
+    "expected_sources": [
+      "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+      "concepts/configuration/manage-resources-containers.md"
+    ]
+  },
+  {
+    "id": "q079",
+    "type": "yaml",
+    "question": "Show a Deployment manifest with 3 replicas of nginx:1.14.2.",
+    "reference_answer": "A Deployment (apps/v1) with replicas: 3, a selector matching the Pod labels (app: nginx), and a container using image nginx:1.14.2 on port 80.",
+    "expected_sources": [
+      "concepts/workloads/controllers/deployment.md"
+    ]
+  },
+  {
+    "id": "q080",
+    "type": "yaml",
+    "question": "Write a Job manifest that computes pi to 2000 places using perl.",
+    "reference_answer": "A Job whose Pod template runs the perl image with command perl -Mbignum=bpi -wle 'print bpi(2000)', with restartPolicy Never.",
+    "expected_sources": [
+      "concepts/workloads/controllers/job.md"
+    ]
+  },
+  {
+    "id": "q081",
+    "type": "yaml",
+    "question": "Show a RoleBinding that gives the user jane read access to Pods in the default namespace.",
+    "reference_answer": "A RoleBinding in namespace default with subjects kind User name jane and roleRef to the Role pod-reader.",
+    "expected_sources": [
+      "reference/access-authn-authz/rbac.md"
+    ]
+  },
+  {
+    "id": "q082",
+    "type": "yaml",
+    "question": "Show a Pod that sets an environment variable from a key in a ConfigMap.",
+    "reference_answer": "A container env entry using valueFrom.configMapKeyRef with the ConfigMap name and key.",
+    "expected_sources": [
+      "tasks/configure-pod-container/configure-pod-configmap.md",
+      "concepts/configuration/configmap.md"
+    ]
+  },
+  {
+    "id": "q083",
+    "type": "unanswerable",
+    "question": "How do I set up ArgoCD for GitOps on my cluster?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q084",
+    "type": "unanswerable",
+    "question": "How do I back up my persistent volumes to S3 with Velero?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q085",
+    "type": "unanswerable",
+    "question": "How do I install a Helm chart with custom values?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q086",
+    "type": "unanswerable",
+    "question": "What is the default etcd storage quota in a managed GKE cluster?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  },
+  {
+    "id": "q087",
+    "type": "unanswerable",
+    "question": "Which CNI plugin has the best network performance in benchmarks?",
+    "reference_answer": "I don't know based on the documentation.",
+    "expected_sources": []
+  }
+]

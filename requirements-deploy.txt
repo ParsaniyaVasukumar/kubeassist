@@ -1,0 +1,10 @@
+# Runtime dependencies for the container (torch is installed separately, CPU build, see Dockerfile)
+python-dotenv>=1.0
+openai>=1.40
+sentence-transformers>=3.0
+rank-bm25>=0.2.2
+langgraph>=0.2
+pyyaml>=6.0
+numpy>=1.26
+fastapi>=0.110
+uvicorn>=0.29

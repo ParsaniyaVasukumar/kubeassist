@@ -1,0 +1,267 @@
+{
+  "config": {
+    "system": "baseline",
+    "date": "2026-12-10T10:02:08+00:00",
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "judge_provider": "ollama",
+    "judge_model": "qwen2.5:7b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "BAAI/bge-reranker-base",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "indexed_chunks": 15841,
+    "rejudged_from": "baseline_v2"
+  },
+  "summary": {
+    "all": {
+      "n": 6,
+      "hit_rate": 1.0,
+      "mrr": 0.722,
+      "correctness": 1.0,
+      "faithfulness": 0.917,
+      "false_abstain": 0.0,
+      "latency_s": 3.375
+    },
+    "lookup": {
+      "n": 6,
+      "hit_rate": 1.0,
+      "mrr": 0.722,
+      "correctness": 1.0,
+      "faithfulness": 0.917,
+      "false_abstain": 0.0,
+      "latency_s": 3.375
+    }
+  },
+  "records": [
+    {
+      "id": "q001",
+      "type": "lookup",
+      "question": "What is a Pod in Kubernetes?",
+      "retrieved": [
+        {
+          "source": "tutorials/kubernetes-basics/explore/explore-intro.md",
+          "score": 0.894
+        },
+        {
+          "source": "reference/glossary/pod.md",
+          "score": 0.873
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 0.834
+        },
+        {
+          "source": "concepts/windows/intro.md",
+          "score": 0.826
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 0.826
+        }
+      ],
+      "top_score": 0.894,
+      "latency_s": 2.66,
+      "hit": true,
+      "rr": 0.3333333333333333,
+      "answer": "A Pod is the smallest deployable unit in Kubernetes. It is a logical host that groups one or more application containers (often a single primary container with optional sidecars) and provides them with shared resources such as storage volumes, a unique cluster IP address, and a common set of Linux namespaces and cgroups for isolation. Pods are co‑located and co‑scheduled on the same node, and they are the basic building block that Kubernetes creates and manages for running containerized workloads. [1][3][5]",
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The answer accurately reflects the provided context and matches the reference answer.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 1.0
+    },
+    {
+      "id": "q002",
+      "type": "lookup",
+      "question": "What are the default maxSurge and maxUnavailable values for a Deployment rolling update?",
+      "retrieved": [
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 0.847
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 0.839
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 0.838
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 0.835
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 0.809
+        }
+      ],
+      "top_score": 0.847,
+      "latency_s": 0.85,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "The default values for a Deployment’s rolling‑update strategy are:\n\n- `maxSurge`: **25 %**  \n- `maxUnavailable`: **25 %**  \n\nThese defaults are applied when the fields are omitted from the spec.  \n[4]",
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The answer accurately reflects the provided context passages and matches the reference answer.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 1.0
+    },
+    {
+      "id": "q003",
+      "type": "lookup",
+      "question": "How do I roll back a Deployment to a previous revision?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 0.872
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 0.869
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 0.862
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 0.846
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 0.828
+        }
+      ],
+      "top_score": 0.872,
+      "latency_s": 0.82,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "To roll back a Deployment to the previous revision, run:\n\n```shell\nkubectl rollout undo deployment/<deployment-name>\n```\n\nFor example:\n\n```shell\nkubectl rollout undo deployment/nginx-deployment\n```\n\nThis will revert the Deployment to the last applied revision.  \nIf you need a specific revision, use:\n\n```shell\nkubectl rollout undo deployment/<deployment-name> --to-revision=<number>\n```\n\n[1]",
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The assistant answer accurately reflects the context passages and matches the reference answer.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 1.0
+    },
+    {
+      "id": "q004",
+      "type": "lookup",
+      "question": "What types of Service can I create?",
+      "retrieved": [
+        {
+          "source": "tasks/access-application-cluster/create-external-load-balancer.md",
+          "score": 0.72
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.68
+        },
+        {
+          "source": "tasks/manage-kubernetes-objects/imperative-command.md",
+          "score": 0.679
+        },
+        {
+          "source": "tasks/access-application-cluster/connecting-frontend-backend.md",
+          "score": 0.677
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.667
+        }
+      ],
+      "top_score": 0.72,
+      "latency_s": 0.91,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "You can create three kinds of Services:\n\n- **ClusterIP** – the default type that exposes the Service only inside the cluster.  \n- **NodePort** – exposes the Service on a static port on each node’s IP.  \n- **LoadBalancer** – provisions an external load balancer (e.g., from a cloud provider) and exposes the Service outside the cluster.  \n\nThese are the standard Service types supported by Kubernetes.  \n[3] [5]",
+      "abstained": false,
+      "faithfulness": 0.5,
+      "correctness": 1.0,
+      "judge_reason": "The answer omits 'ExternalName' but correctly lists the main Service types.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 0.5
+    },
+    {
+      "id": "q005",
+      "type": "lookup",
+      "question": "What is the default port range for NodePort Services?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.82
+        },
+        {
+          "source": "reference/networking/ports-and-protocols.md",
+          "score": 0.792
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.787
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.776
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.774
+        }
+      ],
+      "top_score": 0.82,
+      "latency_s": 7.98,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The default port range for NodePort Services is **30000‑32767**【1】【2】",
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The answer is fully supported and matches the reference answer.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 1.0
+    },
+    {
+      "id": "q006",
+      "type": "lookup",
+      "question": "What is a headless Service and how do I create one?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.713
+        },
+        {
+          "source": "tasks/run-application/run-replicated-stateful-application.md",
+          "score": 0.692
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.689
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.688
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 0.673
+        }
+      ],
+      "top_score": 0.713,
+      "latency_s": 7.03,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "A headless Service is a Service that does **not** get a cluster‑IP address.  \nBecause it has no IP, kube‑proxy does not load‑balance or proxy traffic for it; instead the DNS system returns the IP addresses of the individual Pods that back the Service. This lets clients connect directly to a specific Pod.\n\n**How to create one**\n\n1. Create a Service with the default type `ClusterIP` (or omit the `type` field).  \n2. Set `.spec.clusterIP` to the literal string `\"None\"`.\n\n```yaml\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-headless\nspec:\n  clusterIP: None          # <‑‑ headless\n  selector:\n    app: my-app            # optional – if omitted, no EndpointSlices are created\n  ports:\n    - port: 80\n      targetPort: 8080\n```\n\n- If the Service has selectors, the endpoints controller will create EndpointSlices and the DNS will return A/AAAA records pointing to the Pods.  \n- If it has no selectors, the DNS will only return CNAME or A/AAAA records for the Service’s ready endpoints, and the `port` must match the `targetPort`.  \n\nThis configuration creates a headless Service that can be used for direct Pod access or custom service‑discovery mechanisms.  \n\nSources: [1], [4], [5]",
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The answer accurately reflects the provided context and matches the reference answer.",
+      "orig_faithfulness": 1.0,
+      "orig_correctness": 1.0
+    }
+  ]
+}

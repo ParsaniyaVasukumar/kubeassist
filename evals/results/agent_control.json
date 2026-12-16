@@ -1,0 +1,667 @@
+{
+  "config": {
+    "system": "agent",
+    "date": "2026-12-14T04:42:54+00:00",
+    "llm_provider": "groq",
+    "llm_model": "openai/gpt-oss-20b",
+    "judge_provider": "groq",
+    "judge_model": "openai/gpt-oss-20b",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "BAAI/bge-reranker-base",
+    "chunk_size": 800,
+    "chunk_overlap": 100,
+    "top_k": 5,
+    "indexed_chunks": 15841
+  },
+  "summary": {
+    "all": {
+      "n": 15,
+      "hit_rate": 1.0,
+      "mrr": 0.756,
+      "correctness": 0.967,
+      "faithfulness": 0.867,
+      "false_abstain": 0.0,
+      "latency_s": 14.335
+    },
+    "lookup": {
+      "n": 10,
+      "hit_rate": 1.0,
+      "mrr": 0.825,
+      "correctness": 1.0,
+      "faithfulness": 0.9,
+      "false_abstain": 0.0,
+      "latency_s": 16.103
+    },
+    "multi_doc": {
+      "n": 2,
+      "hit_rate": 1.0,
+      "mrr": 0.667,
+      "correctness": 0.75,
+      "faithfulness": 0.5,
+      "false_abstain": 0.0,
+      "latency_s": 7.92
+    },
+    "yaml": {
+      "n": 3,
+      "hit_rate": 1.0,
+      "mrr": 0.583,
+      "correctness": 1.0,
+      "faithfulness": 1.0,
+      "false_abstain": 0.0,
+      "latency_s": 12.72
+    }
+  },
+  "records": [
+    {
+      "id": "q001",
+      "type": "lookup",
+      "question": "What is a Pod in Kubernetes?",
+      "retrieved": [
+        {
+          "source": "concepts/extend-kubernetes/api-extension/custom-resources.md",
+          "score": 4.54
+        },
+        {
+          "source": "concepts/configuration/manage-resources-containers.md",
+          "score": 4.204
+        },
+        {
+          "source": "tutorials/kubernetes-basics/explore/explore-intro.md",
+          "score": 3.905
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 3.27
+        },
+        {
+          "source": "concepts/workloads/pods/_index.md",
+          "score": 2.924
+        }
+      ],
+      "top_score": 4.54,
+      "latency_s": 14.68,
+      "hit": true,
+      "rr": 0.25,
+      "answer": "A Pod is the smallest deployable unit in Kubernetes. It is a logical host for one or more application containers that share the same network namespace (a single IP address and ports), storage volumes, and configuration such as environment variables and command‑line arguments. Pods are a top‑level resource in the Kubernetes REST API and are used by higher‑level controllers (Deployments, StatefulSets, etc.) to manage application scaling and lifecycle. [3] [4]",
+      "trace": [
+        "route: intent=docs, query='Pod resource definition Kubernetes'",
+        "retrieve #1: top_score=4.54, files=['custom-resources.md', 'manage-resources-containers.md', 'explore-intro.md', '_index.md', '_index.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 0.5,
+      "correctness": 1.0,
+      "judge_reason": "Some claims (e.g., \"smallest deployable unit\") are not explicitly supported by the provided passages."
+    },
+    {
+      "id": "q003",
+      "type": "lookup",
+      "question": "How do I roll back a Deployment to a previous revision?",
+      "retrieved": [
+        {
+          "source": "tutorials/kubernetes-basics/update/update-intro.md",
+          "score": 6.343
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 5.495
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 4.412
+        },
+        {
+          "source": "tasks/manage-daemon/rollback-daemon-set.md",
+          "score": 3.718
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo.md",
+          "score": 3.684
+        }
+      ],
+      "top_score": 6.343,
+      "latency_s": 7.91,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "To roll back a Deployment to a previous revision, use the `kubectl rollout undo` command.\n\n```bash\n# Roll back to the immediately previous revision\nkubectl rollout undo deployment/<deployment-name>\n```\n\nIf you want to target a specific revision number, use the `--to-revision` flag:\n\n```bash\nkubectl rollout undo deployment/<deployment-name> --to-revision=<revision-number>\n```\n\nAfter the rollback, you can verify the status:\n\n```bash\nkubectl rollout status deployment/<deployment-name>\n```\n\nThese commands revert the Deployment to the last known good state or to the specified revision, updating the ReplicaSets accordingly.  \n[1] [2] [3]",
+      "trace": [
+        "route: intent=docs, query='kubectl rollout undo deployment'",
+        "retrieve #1: top_score=6.34, files=['update-intro.md', 'deployment.md', 'update-deployment-rolling.md', 'rollback-daemon-set.md', 'kubectl_rollout_undo.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 0.5,
+      "correctness": 1.0,
+      "judge_reason": "The answer correctly states the rollback commands but adds a verification step not present in the provided context."
+    },
+    {
+      "id": "q005",
+      "type": "lookup",
+      "question": "What is the default port range for NodePort Services?",
+      "retrieved": [
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 8.393
+        },
+        {
+          "source": "concepts/services-networking/service.md",
+          "score": 5.375
+        },
+        {
+          "source": "reference/networking/ports-and-protocols.md",
+          "score": 5.269
+        },
+        {
+          "source": "tasks/access-application-cluster/create-external-load-balancer.md",
+          "score": 1.588
+        },
+        {
+          "source": "reference/networking/virtual-ips.md",
+          "score": 0.67
+        }
+      ],
+      "top_score": 8.393,
+      "latency_s": 13.38,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The default NodePort range is **30000‑32767**[1][3].",
+      "trace": [
+        "route: intent=docs, query='NodePort default port range'",
+        "retrieve #1: top_score=8.39, files=['service.md', 'service.md', 'ports-and-protocols.md', 'create-external-load-balancer.md', 'virtual-ips.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states the default NodePort range as 30000-32767, supported by the passages."
+    },
+    {
+      "id": "q008",
+      "type": "lookup",
+      "question": "What is the maximum size of a ConfigMap?",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 5.743
+        },
+        {
+          "source": "tutorials/configuration/configure-redis-using-configmap.md",
+          "score": -3.116
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-pod-configmap.md",
+          "score": -3.153
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+          "score": -3.419
+        },
+        {
+          "source": "tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+          "score": -3.466
+        }
+      ],
+      "top_score": 5.743,
+      "latency_s": 13.14,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The maximum size of a ConfigMap is **1 MiB**.  \n[1]",
+      "trace": [
+        "route: intent=docs, query='ConfigMap maximum size limit'",
+        "retrieve #1: top_score=5.74, files=['configmap.md', 'configure-redis-using-configmap.md', 'configure-pod-configmap.md', 'cpu-constraint-namespace.md', 'memory-constraint-namespace.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states the 1 MiB limit, matching the reference."
+    },
+    {
+      "id": "q010",
+      "type": "lookup",
+      "question": "What is the default backoffLimit for a Job?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 4.75
+        },
+        {
+          "source": "concepts/workloads/controllers/job.md",
+          "score": 2.365
+        },
+        {
+          "source": "tasks/job/pod-failure-policy.md",
+          "score": -0.275
+        },
+        {
+          "source": "tasks/job/pod-failure-policy.md",
+          "score": -0.87
+        }
+      ],
+      "top_score": 4.75,
+      "latency_s": 12.88,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The default value for a Job’s `.spec.backoffLimit` is **6** retries.  \n[1]",
+      "trace": [
+        "route: intent=docs, query='Job backoffLimit default'",
+        "retrieve #1: top_score=4.75, files=['job.md', 'job.md', 'pod-failure-policy.md', 'pod-failure-policy.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer correctly states default backoffLimit is 6, matching reference."
+    },
+    {
+      "id": "q012",
+      "type": "lookup",
+      "question": "What are the taint effects in Kubernetes?",
+      "retrieved": [
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 4.506
+        },
+        {
+          "source": "concepts/scheduling-eviction/taint-and-toleration.md",
+          "score": 4.303
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_taint/_index.md",
+          "score": 1.415
+        },
+        {
+          "source": "reference/kubectl/_index.md",
+          "score": 1.388
+        },
+        {
+          "source": "reference/kubectl/generated/kubectl_taint/_index.md",
+          "score": 0.835
+        }
+      ],
+      "top_score": 4.506,
+      "latency_s": 62.07,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The three possible taint effects in Kubernetes are:\n\n1. **NoSchedule** – Pods that do not tolerate the taint will not be scheduled onto the node.  \n2. **PreferNoSchedule** – The scheduler will try to avoid placing pods that do not tolerate the taint on the node, but it is not guaranteed.  \n3. **NoExecute** – Pods that do not tolerate the taint are evicted from the node if already running, and new pods that do not tolerate it are not scheduled onto the node.  \n\nThese are the only valid effects for node taints. [1][3]",
+      "trace": [
+        "route: intent=docs, query='Kubernetes taint effects'",
+        "retrieve #1: top_score=4.51, files=['taint-and-toleration.md', 'taint-and-toleration.md', '_index.md', '_index.md', '_index.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All claims are supported by the passages and match the reference answer."
+    },
+    {
+      "id": "q015",
+      "type": "lookup",
+      "question": "What are the Pod QoS classes?",
+      "retrieved": [
+        {
+          "source": "reference/glossary/qos-class.md",
+          "score": 7.743
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 6.807
+        },
+        {
+          "source": "tasks/configure-pod-container/quality-service-pod.md",
+          "score": 5.995
+        },
+        {
+          "source": "concepts/workloads/pods/pod-qos.md",
+          "score": 5.781
+        },
+        {
+          "source": "tasks/configure-pod-container/quality-service-pod.md",
+          "score": 3.463
+        }
+      ],
+      "top_score": 7.743,
+      "latency_s": 6.96,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "The Pod QoS classes are:\n\n1. **Guaranteed**  \n2. **Burstable**  \n3. **BestEffort**  \n\nThese classes are assigned to Pods based on their resource requests and limits. [1][2]",
+      "trace": [
+        "route: intent=docs, query='Pod QoS classes Kubernetes'",
+        "retrieve #1: top_score=7.74, files=['qos-class.md', 'pod-qos.md', 'quality-service-pod.md', 'pod-qos.md', 'quality-service-pod.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The answer lists all three QoS classes and correctly states they are based on resource requests and limits, matching the reference."
+    },
+    {
+      "id": "q036",
+      "type": "multi_doc",
+      "question": "What are the main differences between a Deployment and a StatefulSet?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/_index.md",
+          "score": 5.842
+        },
+        {
+          "source": "reference/glossary/statefulset.md",
+          "score": 5.6
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 2.341
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 2.236
+        },
+        {
+          "source": "concepts/workloads/controllers/statefulset.md",
+          "score": 2.211
+        }
+      ],
+      "top_score": 5.842,
+      "latency_s": 6.96,
+      "hit": true,
+      "rr": 0.3333333333333333,
+      "answer": "**Main differences between a Deployment and a StatefulSet**\n\n| Feature | Deployment | StatefulSet |\n|---------|------------|-------------|\n| **Pod identity** | Pods are interchangeable; no stable identity. | Each Pod has a unique, sticky identity that persists across rescheduling. |\n| **Ordering** | No guaranteed order for creation, deletion, or scaling. | Pods are created, scaled, and deleted in strict order (0 → N‑1 for creation, N‑1 → 0 for deletion)[3]. |\n| **Storage** | Typically used with stateless workloads; persistent volumes are not tied to a specific Pod. | Designed to pair each Pod with its own persistent volume, making it easier to match volumes to replacement Pods[2]. |\n| **Network identity** | Pods receive new DNS names on each reschedule. | Pods keep stable, unique network identifiers (e.g., `pod-0`, `pod-1`). |\n| **Rolling updates** | Simple rolling update strategy; all Pods are interchangeable. | Ordered, automated rolling updates that respect Pod order and identity. |\n| **Use‑case** | Best for stateless applications where replicas are interchangeable. | Best for stateful applications that need stable storage, unique IDs, and ordered deployment/scaling. |\n\nIn short, a Deployment is suited for stateless workloads with interchangeable replicas, while a StatefulSet is for stateful workloads that require stable identities, ordered operations, and persistent storage per Pod[1][5].",
+      "trace": [
+        "route: intent=docs, query='Deployment vs StatefulSet differences'",
+        "retrieve #1: top_score=5.84, files=['_index.md', 'statefulset.md', 'statefulset.md', 'management.md', 'statefulset.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 0.5,
+      "correctness": 1.0,
+      "judge_reason": "Some statements (e.g., Deployment ordering, DNS changes, rolling update details) are not directly supported by the cited passages."
+    },
+    {
+      "id": "q037",
+      "type": "multi_doc",
+      "question": "How do ConfigMaps and Secrets differ, and what size limit applies to each?",
+      "retrieved": [
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": 0.019
+        },
+        {
+          "source": "tasks/manage-kubernetes-objects/kustomization.md",
+          "score": -1.554
+        },
+        {
+          "source": "concepts/security/security-checklist.md",
+          "score": -2.444
+        },
+        {
+          "source": "tasks/manage-kubernetes-objects/kustomization.md",
+          "score": -2.537
+        },
+        {
+          "source": "concepts/configuration/configmap.md",
+          "score": -3.08
+        }
+      ],
+      "top_score": 0.019,
+      "latency_s": 8.88,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "ConfigMaps and Secrets differ mainly in purpose and security handling:\n\n| Feature | ConfigMap | Secret |\n|---------|-----------|--------|\n| **Intended use** | Non‑confidential configuration data (e.g., environment variables, config files) | Confidential data (e.g., passwords, tokens, certificates) |\n| **Security** | No encryption at rest; data is stored in plain text in etcd | Encryption at rest is enabled by default; data is base64‑encoded and should be stored in a Secret resource |\n| **Best practice** | Not used for sensitive data; keep secrets in a Secret resource or external vault | Should be used for secrets; avoid mounting service‑account tokens in pods that don’t need them |\n\n**Size limits**\n\n* ConfigMap: the data stored in a ConfigMap cannot exceed **1 MiB**[1].  \n* Secret: the documentation you provided does not specify a size limit for Secrets.",
+      "trace": [
+        "route: intent=docs, query='ConfigMap Secret size limit Kubernetes'",
+        "retrieve #1: top_score=0.02, files=['configmap.md', 'kustomization.md', 'security-checklist.md', 'kustomization.md', 'configmap.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 0.5,
+      "correctness": 0.5,
+      "judge_reason": "The answer correctly states the purpose difference but incorrectly claims Secrets have no size limit, missing the 1 MiB limit that applies to both."
+    },
+    {
+      "id": "q041",
+      "type": "yaml",
+      "question": "Show a CronJob manifest that runs every 5 minutes.",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 2.266
+        },
+        {
+          "source": "concepts/workloads/controllers/cron-jobs.md",
+          "score": 1.757
+        },
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": 0.623
+        },
+        {
+          "source": "tasks/job/automated-tasks-with-cron-jobs.md",
+          "score": -1.122
+        },
+        {
+          "source": "reference/glossary/cronjob.md",
+          "score": -1.953
+        }
+      ],
+      "top_score": 2.266,
+      "latency_s": 14.96,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "Here’s a minimal CronJob manifest that schedules a Job every 5 minutes:\n\n```yaml\napiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: example-5min\nspec:\n  schedule: \"*/5 * * * *\"          # every 5 minutes\n  jobTemplate:\n    spec:\n      template:\n        spec:\n          containers:\n          - name: hello\n            image: busybox\n            command: [\"echo\", \"Hello, world!\"]\n          restartPolicy: OnFailure\n```\n\nThis manifest follows the pattern shown in the documentation example [3] and uses the cron expression `\"*/5 * * * *\"` to trigger the Job every five minutes.",
+      "trace": [
+        "route: intent=docs, query='CronJob schedule 5 minutes example'",
+        "retrieve #1: top_score=2.27, files=['cron-jobs.md', 'cron-jobs.md', 'automated-tasks-with-cron-jobs.md', 'automated-tasks-with-cron-jobs.md', 'cronjob.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer matches the reference CronJob schedule and jobTemplate, and all claims are supported by the context."
+    },
+    {
+      "id": "q042",
+      "type": "yaml",
+      "question": "Write a PersistentVolumeClaim that requests 1Gi of storage with ReadWriteOnce access.",
+      "retrieved": [
+        {
+          "source": "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "score": 4.204
+        },
+        {
+          "source": "tutorials/configuration/configure-persistent-volume-storage.md",
+          "score": 2.394
+        },
+        {
+          "source": "tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+          "score": 2.037
+        },
+        {
+          "source": "concepts/storage/persistent-volumes.md",
+          "score": 2.007
+        },
+        {
+          "source": "reference/storage/volume-types.md",
+          "score": 1.817
+        }
+      ],
+      "top_score": 4.204,
+      "latency_s": 11.92,
+      "hit": true,
+      "rr": 0.25,
+      "answer": "```yaml\napiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: my-pvc\nspec:\n  accessModes:\n    - ReadWriteOnce\n  resources:\n    requests:\n      storage: 1Gi\n```\n\nThis manifest requests 1 Gi of storage with the `ReadWriteOnce` access mode, as shown in the example in the documentation [1].",
+      "trace": [
+        "route: intent=docs, query='PersistentVolumeClaim 1Gi ReadWriteOnce'",
+        "retrieve #1: top_score=4.2, files=['change-pv-access-mode-readwriteoncepod.md', 'configure-persistent-volume-storage.md', 'change-pv-access-mode-readwriteoncepod.md', 'persistent-volumes.md', 'volume-types.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer matches the reference exactly."
+    },
+    {
+      "id": "q043",
+      "type": "yaml",
+      "question": "Show a Pod manifest with an HTTP liveness probe.",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 5.346
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 3.829
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": 3.418
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 2.259
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": 1.784
+        }
+      ],
+      "top_score": 5.346,
+      "latency_s": 11.28,
+      "hit": true,
+      "rr": 0.5,
+      "answer": "Here’s a minimal Pod manifest that includes an HTTP liveness probe:\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: http-liveness-pod\nspec:\n  containers:\n  - name: app\n    image: registry.k8s.io/e2e-test-images/agnhost:2.66.1\n    args: [\"netexec\", \"--http-port=8080\"]\n    ports:\n    - containerPort: 8080\n    livenessProbe:\n      httpGet:\n        path: /healthz\n        port: 8080\n      initialDelaySeconds: 10\n      periodSeconds: 5\n      timeoutSeconds: 3\n      failureThreshold: 3\n```\n\nThis manifest follows the pattern shown in the documentation [4].",
+      "trace": [
+        "route: intent=docs, query='Pod manifest HTTP liveness probe example'",
+        "retrieve #1: top_score=5.35, files=['probes.md', 'configure-liveness-readiness-startup-probes.md', 'configure-liveness-readiness-startup-probes.md', 'probes.md', 'pod-lifecycle.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All claims are supported by the context and match the reference answer."
+    },
+    {
+      "id": "q060",
+      "type": "lookup",
+      "question": "How can I make my app container wait until a dependency is ready before it starts?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": -0.152
+        },
+        {
+          "source": "concepts/workloads/pods/init-containers.md",
+          "score": -0.734
+        },
+        {
+          "source": "concepts/workloads/pods/pod-lifecycle.md",
+          "score": -1.26
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": -1.553
+        },
+        {
+          "source": "concepts/workloads/pods/pod-condition.md",
+          "score": -1.996
+        }
+      ],
+      "top_score": -0.152,
+      "latency_s": 10.95,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "To block the main application container until an external service (or any other dependency) is available, add an **init container** that performs the readiness check.  \nThe init container runs to completion before the app container is started, so the app will only start once the dependency is ready.\n\n```yaml\napiVersion: v1\nkind: Pod\nmetadata:\n  name: myapp-pod\nspec:\n  initContainers:\n  - name: wait-for-db\n    image: busybox:1.28\n    command: ['sh', '-c',\n      \"until nslookup mydb.$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace).svc.cluster.local; do\n         echo waiting for mydb; sleep 2; done\"]\n  containers:\n  - name: myapp\n    image: myapp:latest\n    # normal container spec …\n```\n\n* The init container (`wait-for-db`) keeps trying to resolve the dependency’s DNS name until it succeeds.  \n* Only after the init container exits successfully does the kubelet start the `myapp` container.  \n\nThis pattern is described in the docs under “Using init containers” and the example in [2].  \n\nIf you need the app container to start immediately but delay traffic until it’s ready, you can instead use a **startupProbe** or a **readinessProbe** with `initialDelaySeconds`, but for a hard block before the container starts, init containers are the recommended approach.",
+      "trace": [
+        "route: intent=docs, query='Use init containers to wait for dependency readiness'",
+        "retrieve #1: top_score=-0.15, files=['init-containers.md', 'init-containers.md', 'pod-lifecycle.md', 'configure-liveness-readiness-startup-probes.md', 'pod-condition.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "Answer fully supports the reference answer with correct details."
+    },
+    {
+      "id": "q061",
+      "type": "lookup",
+      "question": "How do I roll out a new version of my app without downtime?",
+      "retrieved": [
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 5.828
+        },
+        {
+          "source": "concepts/workloads/management.md",
+          "score": 4.532
+        },
+        {
+          "source": "tutorials/kubernetes-basics/update/update-intro.md",
+          "score": 4.527
+        },
+        {
+          "source": "tasks/run-application/update-deployment-rolling.md",
+          "score": 3.426
+        },
+        {
+          "source": "concepts/workloads/controllers/deployment.md",
+          "score": 1.695
+        }
+      ],
+      "top_score": 5.828,
+      "latency_s": 8.42,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "To update your application with **zero downtime** you should use a **rolling update** (the default strategy for Deployments).  \nA rolling update gradually replaces old Pods with new ones, keeping enough replicas running at all times.\n\n**Typical steps**\n\n1. **Make sure the Deployment uses the RollingUpdate strategy** (the default).  \n   ```yaml\n   spec:\n     strategy:\n       type: RollingUpdate          # default\n       rollingUpdate:\n         maxUnavailable: 0          # or a small number/percentage\n         maxSurge: 1                # or a small number/percentage\n   ```\n\n2. **Update the image (or other spec changes)**.  \n   ```bash\n   kubectl set image deployment/my-app my-app=repo/my-app:2.0\n   ```\n\n   or patch the Deployment directly:\n   ```bash\n   kubectl patch deployment my-app \\\n     -p '{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"my-app\",\"image\":\"repo/my-app:2.0\"}]}}}}'\n   ```\n\n3. **Watch the rollout**.  \n   ```bash\n   kubectl rollout status deployment/my-app\n   ```\n\n   Kubernetes will create new Pods, wait for them to become ready, then terminate the old Pods, ensuring that the desired replica count is maintained throughout the process.\n\n4. **Rollback if needed** (optional).  \n   ```bash\n   kubectl rollout undo deployment/my-app\n   ```\n\nThese steps use the `maxUnavailable` and `maxSurge` parameters to control how many Pods can be down or extra at any time, guaranteeing that the application stays available during the update.  \n\nSources: [1], [4]",
+      "trace": [
+        "route: intent=docs, query='Deployment rolling update strategy without downtime'",
+        "retrieve #1: top_score=5.83, files=['update-deployment-rolling.md', 'management.md', 'update-intro.md', 'update-deployment-rolling.md', 'deployment.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "All statements are supported by the context and match the reference answer."
+    },
+    {
+      "id": "q066",
+      "type": "lookup",
+      "question": "What is the default value of periodSeconds for a probe?",
+      "retrieved": [
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 7.594
+        },
+        {
+          "source": "concepts/workloads/pods/probes.md",
+          "score": 4.994
+        },
+        {
+          "source": "concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+          "score": 0.428
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": -0.709
+        },
+        {
+          "source": "tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+          "score": -1.407
+        }
+      ],
+      "top_score": 7.594,
+      "latency_s": 10.64,
+      "hit": true,
+      "rr": 1.0,
+      "answer": "The default value of `periodSeconds` for a probe is **10 seconds**[1].",
+      "trace": [
+        "route: intent=docs, query='probe periodSeconds default value'",
+        "retrieve #1: top_score=7.59, files=['probes.md', 'probes.md', 'horizontal-pod-autoscale.md', 'configure-liveness-readiness-startup-probes.md', 'configure-liveness-readiness-startup-probes.md']",
+        "generate: answered from retrieved context"
+      ],
+      "abstained": false,
+      "faithfulness": 1.0,
+      "correctness": 1.0,
+      "judge_reason": "The assistant correctly states the default periodSeconds value of 10 seconds, which is fully supported by the provided context."
+    }
+  ]
+}
